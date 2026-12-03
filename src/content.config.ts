@@ -135,6 +135,19 @@ const home = defineCollection({
           phases: z.array(z.object({ name: text, range: text, text: text, wood: text }).strict()).length(4),
         })
         .strict(),
+      video: z
+        .object({
+          label: text,
+          title: text,
+          lede: text,
+          src: text,
+          poster: imgKey,
+          tag: text,
+          // Empty when the video is in the page's own language.
+          langNote: z.string(),
+          fallback: text,
+        })
+        .strict(),
       why: z
         .object({ label: text, title: text, items: z.array(titled).length(4) })
         .strict(),

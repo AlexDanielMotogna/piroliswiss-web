@@ -21,6 +21,16 @@
       "80–⁠85 % de carbono fijo"
     ]
   },
+  "video": {
+    "label": "Video del proceso",
+    "title": "El proceso completo, de la verificación del área al despacho.",
+    "lede": "Un recorrido animado por las siete etapas: verificación del área, recolección de biomasa, procesamiento de la madera, hornos con retorta metálica, carbonización controlada, separación de subproductos y exportación.",
+    "src": "/video/piroliswiss-proceso-es.mp4",
+    "poster": "09-video/proceso-poster",
+    "tag": "Render ilustrativo / Planificado. Temperaturas ilustrativas.",
+    "langNote": "",
+    "fallback": "Tu navegador no puede reproducir este video. Descárgalo aquí."
+  },
   "why": {
     "label": "Por qué Piroliswiss",
     "title": "Más que carbón: un modelo industrial integrado.",

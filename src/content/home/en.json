@@ -21,6 +21,16 @@
       "80–⁠85 % fixed carbon"
     ]
   },
+  "video": {
+    "label": "Process video",
+    "title": "The full process, from area verification to dispatch.",
+    "lede": "An animated walk through the seven stages: area verification, biomass collection, wood processing, metal retort kilns, controlled carbonisation, by-product separation and export.",
+    "src": "/video/piroliswiss-proceso-es.mp4",
+    "poster": "09-video/proceso-poster",
+    "tag": "Illustrative rendering / Planned. Illustrative temperatures.",
+    "langNote": "Video in Spanish.",
+    "fallback": "Your browser cannot play this video. Download it here."
+  },
   "why": {
     "label": "Why Piroliswiss",
     "title": "More than charcoal: an integrated industrial model.",

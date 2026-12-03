@@ -11,6 +11,7 @@ import Photo from './Photo.astro';
 import Product from './Product.astro';
 import PyrolysisScale from './PyrolysisScale.astro';
 import ControlSection from './ControlSection.astro';
+import ProcessVideo from './ProcessVideo.astro';
 import CompareTable from './CompareTable.astro';
 import RequestForm from './RequestForm.astro';
 import CtaBand from './CtaBand.astro';
@@ -66,6 +67,7 @@ const crumb = ui.nav.find((n) => n.href === page)?.label ?? meta.label;
           <PyrolysisScale process={t.process} />
         </div>
       </section>
+      <ProcessVideo video={t.video} />
       <section>
         <CompareTable compare={t.compare} />
       </section>

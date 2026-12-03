@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Piroliswiss | Proceso 3D</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  @font-face { font-family: Geist; src: url(fonts/geist-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; }
+  @font-face { font-family: Geist; src: url(fonts/geist-latin-ext-wght-normal.woff2) format("woff2"); font-weight: 100 900; unicode-range: U+0100-024F; }
+  :root { --red: #D40000; --leaf: #769B17; --ember: #F08A24; --ink: #fff; }
+  html, body { margin: 0; height: 100%; background: #111; overflow: hidden; }
+  #stage { position: relative; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; font-family: Geist, system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  canvas { display: block; }
+  .scrim { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(18deg, rgba(10,12,8,.86) 0%, rgba(10,12,8,.55) 30%, rgba(10,12,8,0) 56%); }
+  #tag { position: absolute; top: 44px; right: 56px; font-size: 20px; font-weight: 500; letter-spacing: -.01em; padding: 9px 16px; border-radius: 999px; background: rgba(15,17,12,.55); border: 1px solid rgba(255,255,255,.18); }
+  #lower { position: absolute; left: 112px; bottom: 104px; width: 900px; }
+  .eyebrow { display: flex; align-items: center; gap: 14px; font-size: 24px; font-weight: 500; opacity: .92; margin-bottom: 18px; }
+  .eyebrow b { color: #fff; font-weight: 600; }
+  .cross { width: 22px; height: 22px; background: var(--red); position: relative; border-radius: 3px; flex: none; }
+  .cross::before, .cross::after { content: ""; position: absolute; background: #fff; }
+  .cross::before { left: 9px; top: 4px; width: 4px; height: 14px; }
+  .cross::after { left: 4px; top: 9px; width: 14px; height: 4px; }
+  h2 { font-size: 64px; line-height: 1.02; font-weight: 600; letter-spacing: -.04em; margin: 0 0 22px; text-wrap: balance; }
+  #lower p { font-size: 28px; line-height: 1.36; font-weight: 400; letter-spacing: -.01em; margin: 0; max-width: 820px; opacity: .92; }
+  #extra { margin-top: 22px; display: grid; gap: 10px; }
+  #extra div { font-size: 24px; font-weight: 500; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.35); max-width: 640px; }
+  #extra div span { color: var(--leaf); font-weight: 600; margin-right: 10px; }
+  #phase { position: absolute; left: 112px; top: 96px; width: 470px; padding: 28px 30px; border-radius: 14px; background: rgba(15,17,12,.72); border: 1px solid rgba(255,255,255,.14); }
+  #phase .k { font-size: 20px; opacity: .75; }
+  #phase .n { font-size: 44px; font-weight: 600; letter-spacing: -.04em; margin: 6px 0 2px; }
+  #phase .r { font-size: 26px; color: var(--ember); font-weight: 600; font-variant-numeric: tabular-nums; }
+  #phase .bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 18px 0 18px; }
+  #phase .bar i { height: 5px; border-radius: 3px; background: rgba(255,255,255,.2); }
+  #phase .bar i.on { background: var(--red); }
+  #phase table { width: 100%; border-collapse: collapse; font-size: 22px; }
+  #phase td { padding: 7px 0; border-top: 1px solid rgba(255,255,255,.16); }
+  #phase td:last-child { text-align: right; color: var(--ember); font-weight: 600; font-variant-numeric: tabular-nums; }
+  #phase .t { font-size: 21px; line-height: 1.4; margin-top: 16px; opacity: .9; }
+  #phase .note { font-size: 17px; opacity: .6; margin-top: 12px; }
+  #labels .lb { position: absolute; transform: translate(-50%, 0); white-space: nowrap; font-size: 22px; font-weight: 500; padding: 7px 14px; border-radius: 999px; background: rgba(15,17,12,.68); border: 1px solid rgba(255,255,255,.18); }
+  #intro, #end { position: absolute; left: 112px; bottom: 112px; width: 1100px; }
+  #intro .eyebrow, #end .eyebrow { margin-bottom: 22px; }
+  #intro h2 { font-size: 96px; }
+  #intro p, #end p { font-size: 30px; line-height: 1.38; max-width: 960px; margin: 0; opacity: .92; }
+  #end img { height: 150px; display: block; margin-bottom: 36px; }
+  #end .apps { display: grid; gap: 10px; margin: 0 0 30px; }
+  #end .apps div { font-size: 28px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.35); max-width: 760px; }
+  #end .apps b { font-weight: 600; }
+  #end .small { font-size: 22px; opacity: .7; margin-top: 18px; }
+  .hide { opacity: 0; }
+  #ui { position: fixed; left: 0; right: 0; bottom: 0; display: none; gap: 12px; align-items: center; padding: 10px 16px; background: #000c; color: #fff; font: 14px system-ui; }
+  #ui input { flex: 1; }
+  body.player #ui { display: flex; }
+</style>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }</script>
+</head>
+<body>
+<div id="stage">
+  <div class="scrim" id="scrim"></div>
+  <div id="labels"></div>
+  <div id="phase" class="hide">
+    <div class="k" id="phK">Fase 1 de 4</div>
+    <div class="n" id="phN">Secado</div>
+    <div class="r" id="phR">&lt; 200 °C</div>
+    <div class="bar"><i></i><i></i><i></i><i></i></div>
+    <table id="phT"></table>
+    <div class="t" id="phX"></div>
+    <div class="note">Temperaturas ilustrativas por fase.</div>
+  </div>
+  <div id="lower" class="hide">
+    <div class="eyebrow"><span class="cross"></span><span><b id="num">01</b> / 07</span></div>
+    <h2 id="title"></h2>
+    <p id="text"></p>
+    <div id="extra"></div>
+  </div>
+  <div id="intro" class="hide">
+    <div class="eyebrow"><span class="cross"></span><span>Piroliswiss / Nuestro proceso</span></div>
+    <h2>Del residuo forestal al carbón vegetal premium.</h2>
+    <p>Carbón vegetal de madera dura a partir de residuos forestales de origen legal, en retortas metálicas controladas y con una cadena de suministro trazable.</p>
+  </div>
+  <div id="end" class="hide">
+    <img src="logo-blanco.png" alt="Piroliswiss">
+    <div class="apps">
+      <div><b>Carbón vegetal</b> para la industria</div>
+      <div><b>Ácido piroleñoso</b> para la agricultura</div>
+      <div><b>Briquetas</b> para BBQ premium</div>
+    </div>
+    <p>piroliswiss.com / sales@piroliswiss.com</p>
+    <div class="small">+16 retortas metálicas y +1.800 t/mes de carbón vegetal por planta, proyectado. Planta 1 en desarrollo.</div>
+  </div>
+  <div id="tag">Render ilustrativo / Planificado</div>
+</div>
+<div id="ui"><button id="pp">Pausa</button><input id="scrub" type="range" min="0" max="104" step="0.01" value="0"><span id="tt">0.0 s</span></div>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

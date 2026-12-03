@@ -1,0 +1,53 @@
+{
+  "voice": "es-BO-MarceloNeural",
+  "pronounce": {
+    "Piroliswiss": "Piróli suis"
+  },
+  "lines": [
+    {
+      "start": 0.7,
+      "end": 6.0,
+      "text": "Piroliswiss transforma residuos forestales de origen legal en carbón vegetal premium."
+    },
+    {
+      "start": 6.6,
+      "end": 17.6,
+      "text": "Todo empieza en el área. Antes de intervenir, revisamos la documentación legal, el análisis satelital y el censo forestal en campo."
+    },
+    {
+      "start": 19.0,
+      "end": 29.6,
+      "text": "Luego recogemos los residuos forestales de origen legal y los clasificamos antes de procesarlos."
+    },
+    {
+      "start": 31.0,
+      "end": 40.2,
+      "text": "En el sitio, los troncos se cortan y se preparan para cargar las retortas."
+    },
+    {
+      "start": 41.4,
+      "end": 54.4,
+      "text": "Nuestras retortas metálicas están diseñadas para controlar el proceso, recuperar condensables y aprovechar energéticamente los gases generados. Cada horno lleva cuatro sondas conectadas a Piroliswiss Control."
+    },
+    {
+      "start": 55.6,
+      "end": 74.2,
+      "text": "La madera se carboniza en una retorta cerrada, en cuatro fases: secado, torrefacción, carbonización y refinado. Los primeros vapores se condensan como ácido piroleñoso, y el gas que no condensa vuelve al quemador y calienta la propia retorta."
+    },
+    {
+      "start": 75.2,
+      "end": 84.4,
+      "text": "Después separamos los subproductos: el carbón va a almacenamiento protegido de humedad, el ácido piroleñoso a decantación y maduración, y los finos al briquetado."
+    },
+    {
+      "start": 85.2,
+      "end": 96.0,
+      "text": "Por último, empacamos a granel, en big-bags de cuatrocientos kilos o en bolsas de cinco, diez y treinta kilos, y despachamos a clientes industriales y mercados internacionales."
+    },
+    {
+      "start": 97.6,
+      "end": 103.6,
+      "text": "Piroliswiss. Carbón vegetal, ácido piroleñoso y briquetas."
+    }
+  ]
+}

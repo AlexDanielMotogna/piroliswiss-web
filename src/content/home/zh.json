@@ -21,6 +21,16 @@
       "固定碳 80–⁠85%"
     ]
   },
+  "video": {
+    "label": "工艺视频",
+    "title": "完整流程：从区域核查到发货。",
+    "lede": "以动画演示七个环节：区域核查、生物质收集、木材加工、金属干馏炉、受控炭化、副产品分离和出口。",
+    "src": "/video/piroliswiss-proceso-es.mp4",
+    "poster": "09-video/proceso-poster",
+    "tag": "示意渲染 / 规划中。温度仅为示意。",
+    "langNote": "视频为西班牙语。",
+    "fallback": "您的浏览器无法播放此视频。请在此下载。"
+  },
   "why": {
     "label": "为什么选择 Piroliswiss",
     "title": "不只是木炭：一体化的工业模式。",

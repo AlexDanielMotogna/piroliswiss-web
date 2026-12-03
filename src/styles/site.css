@@ -518,6 +518,10 @@ section.flush{padding-top:0}
 @media (max-width:480px){.stages{grid-template-columns:1fr}.stg:nth-child(n+2){margin-top:40px}.stg figure{aspect-ratio:16/10}}
 
 /* comparison */
+/* process video: full-width 16:9 player, caption below (no text over the frame) */
+.proc-video figure{margin:clamp(28px,4vw,56px) 0 0;display:grid;gap:10px}
+.proc-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#14170f}
+.proc-video figcaption{display:flex;flex-wrap:wrap;gap:4px 24px;font-family:var(--mono);font-size:12px;color:var(--slate)}
 .compare{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,4vw,72px);align-items:start}
 .compare>*{min-width:0}
 .compare figure{margin:0;display:grid;gap:10px}

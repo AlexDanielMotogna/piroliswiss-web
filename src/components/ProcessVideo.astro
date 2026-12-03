@@ -1,0 +1,31 @@
+---
+/**
+ * Animated process explainer (rendered in /video, served from public/video).
+ * Player with controls and a poster; nothing downloads until the visitor presses play.
+ */
+import { getImage } from 'astro:assets';
+import SectionHead from './SectionHead.astro';
+import { img } from '../lib/images';
+import type { Home } from '../lib/types';
+
+interface Props {
+  video: Home['video'];
+}
+const { video: v } = Astro.props;
+const poster = await getImage({ src: img(v.poster), width: 1600, format: 'webp' });
+---
+<section id="video" class="proc-video">
+  <div class="wrap">
+    <SectionHead label={v.label} title={v.title} lede={v.lede} />
+    <figure>
+      <video controls preload="none" playsinline poster={poster.src} width="1920" height="1080">
+        <source src={v.src} type="video/mp4" />
+        <a href={v.src}>{v.fallback}</a>
+      </video>
+      <figcaption>
+        <span>{v.tag}</span>
+        {v.langNote && <span>{v.langNote}</span>}
+      </figcaption>
+    </figure>
+  </div>
+</section>
