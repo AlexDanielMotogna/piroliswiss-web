@@ -125,8 +125,8 @@ const home = defineCollection({
           lede: text,
           ui: z
             .object({
-              stage: text, chimney: text, retort: text, condenser: text, acid: text,
-              burner: text, gasOut: text, returnGas: text, phase: text, outputs: text, reads: text, door: text,
+              stage: text, chimney: text, retort: text, acid: text,
+              gasOut: text, phase: text, outputs: text, reads: text, door: text,
               note: text, aria: text, phasesLabel: text,
             })
             .strict(),

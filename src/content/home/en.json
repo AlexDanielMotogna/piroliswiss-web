@@ -15,7 +15,7 @@
     "unit": "t / month",
     "figureLabel": "Production capacity per plant",
     "facts": [
-      "+16 metal retorts per plant",
+      "100 automated circular kilns per plant",
       "Selected high-density hardwoods",
       "Controlled industrial carbonization",
       "80–⁠85 % fixed carbon"
@@ -24,7 +24,7 @@
   "video": {
     "label": "Process video",
     "title": "The full process, from area verification to dispatch.",
-    "lede": "An animated walk through the seven stages: area verification, biomass collection, wood processing, metal retort kilns, controlled carbonisation, by-product separation and export.",
+    "lede": "An animated walk through the seven stages: area verification, biomass collection, wood processing, automated circular kilns, controlled carbonisation, by-product separation and export.",
     "src": "/video/piroliswiss-proceso-es.mp4",
     "poster": "09-video/proceso-poster",
     "tag": "Illustrative rendering / Planned. Illustrative temperatures.",
@@ -37,7 +37,7 @@
     "items": [
       {
         "title": "Industrial carbonisation technology",
-        "text": "Metal retorts designed to control the process, recover condensables and use the gases produced as an energy source."
+        "text": "Automated circular kilns designed to control the process, recover condensables and use the gases produced as an energy source."
       },
       {
         "title": "Real-time thermal control",
@@ -276,29 +276,26 @@
   "process": {
     "label": "Process",
     "title": "Thermal precision and process control in every carbonisation cycle.",
-    "lede": "Wood is carbonised in a closed retort through a controlled thermal process. Each stage is monitored in real time by four probes connected to Piroliswiss Control, ensuring precision, efficiency and uniformity in every cycle.",
+    "lede": "Wood is carbonised in automated circular kilns through a controlled thermal process. Each stage is monitored in real time by four probes connected to Piroliswiss Control, ensuring precision, efficiency and uniformity in every cycle.",
     "ui": {
-      "stage": "Inside the retort / phase {n} of 4",
+      "stage": "Inside the kiln / phase {n} of 4",
       "chimney": "Chimney",
-      "retort": "Steel retort",
-      "condenser": "Condenser",
+      "retort": "Kiln",
       "acid": "Pyroligneous acid",
-      "burner": "Burner",
       "gasOut": "Gas outlet",
-      "returnGas": "Non-condensable gas → burner",
       "phase": "Phase",
       "outputs": "What leaves the kiln",
       "reads": "Reading in Piroliswiss Control",
-      "door": "Door thermometer",
+      "door": "Kiln temperature",
       "note": "Illustrative temperatures per phase.",
-      "aria": "Retort in the {phase} phase; probes at {t} °C",
+      "aria": "Kiln in the {phase} phase; probes at {t} °C",
       "phasesLabel": "Pyrolysis phases"
     },
     "outputs": {
       "steam": "Water vapour",
       "acid": "Pyroligneous acid",
-      "gas": "Combustible gas → burner",
-      "gasres": "Residual gas → burner",
+      "gas": "Non-condensable gas",
+      "gasres": "Residual gas",
       "charcoal": "Charcoal"
     },
     "bracket": "Pyroligneous acid condensed / 200–⁠400 °C",
@@ -318,7 +315,7 @@
       {
         "name": "Carbonisation",
         "range": "280–⁠450 °C",
-        "text": "Cellulose and lignin break down. Gas that does not condense returns to the burner and heats the retort itself.",
+        "text": "Cellulose and lignin break down and release vapours and gases. The vapours condense as pyroligneous acid.",
         "wood": "Carbonising"
       },
       {
@@ -332,7 +329,7 @@
   "control": {
     "label": "Control and traceability",
     "title": "Smart monitoring in every cycle.",
-    "lede": "Piroliswiss Control is our kiln supervision and monitoring system. It records the temperature of every retort in real time, detects deviations during the cycle and stores the thermal curve of every load to ensure traceability, control and consistent operation.",
+    "lede": "Piroliswiss Control is our kiln supervision and monitoring system. It records the temperature of every kiln in real time, detects deviations during the cycle and stores the thermal curve of every load to ensure traceability, control and consistent operation.",
     "slides": [
       {
         "img": "control-all",
@@ -390,13 +387,14 @@
         "img": "05-modelo-operativo/2-procesamiento-madera",
         "alt": "Cut firewood ready for loading",
         "title": "Wood processing",
-        "text": "Logs are cut and prepared on site for loading into the retorts."
+        "text": "Logs are cut and prepared on site for loading into the kilns."
       },
       {
-        "img": "06-retorta-vs-horno/retorta-foto",
-        "alt": "Metal retort kilns at the plant",
+        "img": "10-horno-circular/horno-circular",
+        "alt": "Rendering of a circular kiln with chimney, gas pipe and pyroligneous acid tank",
         "title": "Industrial carbonisation",
-        "text": "Controlled pyrolysis in metal retorts."
+        "text": "Controlled pyrolysis in automated circular kilns.",
+        "note": "Planned / Rendering"
       },
       {
         "img": "05-modelo-operativo/4-separacion-subproductos",
@@ -415,12 +413,12 @@
   "compare": {
     "img": "06-retorta-vs-horno/horno-de-barro",
     "alt": "Traditional mud kiln in operation",
-    "caption": "The regional standard: a brick kiln, sealed with mud and read by eye.",
-    "label": "Retort vs. brick kiln",
+    "caption": "The regional standard: a handmade kiln, sealed with mud and read by eye.",
+    "label": "Automated circular kiln vs. traditional kiln",
     "title": "From traditional kilns to industrial carbonization",
     "rowHead": "Criterion",
-    "us": "Piroliswiss retort",
-    "them": "Brick kiln",
+    "us": "Automated circular kiln",
+    "them": "Traditional kiln",
     "rows": [
       {
         "k": "Temperature",
@@ -451,7 +449,7 @@
   },
   "ops": {
     "label": "Operations",
-    "title": "Wood, retorts and charcoal.",
+    "title": "Wood, kilns and charcoal.",
     "photos": [
       {
         "img": "07-operaciones/foto-1",
@@ -504,19 +502,19 @@
     ],
     "phases": [
       {
-        "img": "08-escalabilidad/planta-1",
-        "alt": "Rendering of Plant 1 with retort kilns",
+        "img": "10-horno-circular/planta-hornos",
+        "alt": "Rendering of Plant 1 with a row of circular kilns",
         "tag": "Plant 1 / In development / Rendering",
         "planned": false,
         "title": "First plant",
         "lines": [
-          "+16 metal retort kilns for continuous operation",
+          "100 automated circular kilns",
           "+1,800 t/month of charcoal"
         ]
       },
       {
-        "img": "08-escalabilidad/expansion-modular",
-        "alt": "Rendering of a modular plant with retort kilns",
+        "img": "10-horno-circular/hilera-hornos",
+        "alt": "Rendering of a row of circular kilns",
         "tag": "Plants 2–⁠5 / Planned / Rendering",
         "planned": true,
         "title": "Modular expansion",

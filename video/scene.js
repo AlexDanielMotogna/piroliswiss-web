@@ -225,28 +225,24 @@ const pileLogs = [];
   const br2 = mesh(new THREE.IcosahedronGeometry(1, 0), M(0x5d5232), 3.6, .6, -.6, piles); br2.scale.set(1.4, .8, 1.2);
 }
 
-// ---------- SCENE 3: wood processing (saw + baskets) ----------
+// ---------- SCENE 3: wood processing (saw + stacks of logs cut to kiln height) ----------
 const SAW = V(-15, 0, 0);
 const saw = group(scene, SAW.x, 0, SAW.z);
 const blade = mesh(new THREE.CylinderGeometry(.62, .62, .03, 40).rotateZ(Math.PI / 2), M(0xc8ccd0, { metalness: .9, roughness: .25, flatShading: false }), 0, 1.35, 0, saw);
 const sawLog = makeLog(.2, 3.2); scene.add(sawLog);
-function makeBasket(parent, x, y, z) {
+const LOG_L = 2.4; // logs are cut to stand upright in the kiln
+function makeStack(parent, x, y, z, cols = 10, rows = 6) {
   const b = group(parent, x, y, z);
-  const frame = M(0x8a8f95, { metalness: .7, roughness: .4 });
-  const L = 4.4, S = 1.8;
-  for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) mesh(new THREE.BoxGeometry(.07, .07, L), frame, sx * S / 2, S / 2 + sy * S / 2, 0, b);
-  for (const zz of [-L / 2, -L / 6, L / 6, L / 2]) for (const [w, h, px, py] of [[S, .06, 0, 0], [S, .06, 0, S], [.06, S, -S / 2, S / 2], [.06, S, S / 2, S / 2]]) mesh(new THREE.BoxGeometry(w, h, .06), frame, px, py, zz, b);
-  // billets as instanced cylinders along z
-  const geo = cylZ(.13, 1.02, 7);
-  const n = 6 * 6 * 4;
-  const inst = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color: C.wood, roughness: .9, flatShading: true }), n);
+  const n = cols * rows;
+  const inst = new THREE.InstancedMesh(cylZ(.15, LOG_L, 7), new THREE.MeshStandardMaterial({ color: C.wood, roughness: .9, flatShading: true }), n);
   inst.castShadow = inst.receiveShadow = true;
-  const m = new THREE.Matrix4(), rr = rng(x * 13 + z * 7 + 5); let i = 0;
-  for (let row = 0; row < 6; row++) for (let col = 0; col < 6; col++) for (let s = 0; s < 4; s++) {
-    m.makeRotationZ(rr() * 3); m.setPosition(-.75 + col * .3 + (rr() - .5) * .03, .17 + row * .29, -1.65 + s * 1.1);
+  const m = new THREE.Matrix4(), rr = rng(Math.round(x * 13 + z * 7 + 5)); let i = 0;
+  for (let row = 0; row < rows; row++) for (let col = 0; col < cols - (row % 2); col++) {
+    m.makeRotationZ(rr() * 3); m.setPosition(-(cols - 1) * .16 + col * .32 + (row % 2) * .16, .16 + row * .28, (rr() - .5) * .12);
     inst.setMatrixAt(i++, m);
   }
-  b.add(inst); b.userData.billets = inst; b.userData.n = n;
+  inst.count = i;
+  b.add(inst); b.userData.billets = inst; b.userData.n = i;
   return b;
 }
 {
@@ -257,93 +253,90 @@ function makeBasket(parent, x, y, z) {
   mesh(new THREE.BoxGeometry(.9, .9, .9), M(0x3c4248, { metalness: .4 }), 0, .45, -1.1, saw); // motor
   for (let i = 0; i < 8; i++) { const r = rng(90 + i); const lg = makeLog(.2, 3.1); lg.position.set(-8 + (i % 4) * .45, .2 + Math.floor(i / 4) * .38, -2.6); lg.rotation.y = 0; scene.add(lg); lg.position.x += SAW.x + 8 - 4; }
 }
-const basketA = makeBasket(scene, SAW.x + 6.4, .05, 2.4); basketA.rotation.y = Math.PI / 2;
-const basketB = makeBasket(scene, SAW.x + 6.4, .05, -1.4); basketB.rotation.y = Math.PI / 2;
-const fly = [0, 1, 2].map(() => { const g = new THREE.Mesh(cylZ(.13, 1.02, 7), M(C.wood)); g.castShadow = true; scene.add(g); return g; });
+const basketA = makeStack(scene, SAW.x + 6.4, .05, 2.4); basketA.rotation.y = Math.PI / 2;
+const basketB = makeStack(scene, SAW.x + 6.4, .05, -1.4); basketB.rotation.y = Math.PI / 2;
+const fly = [0, 1, 2].map(() => { const g = new THREE.Mesh(cylX(.15, LOG_L, 7), M(C.wood)); g.castShadow = true; scene.add(g); return g; });
 
-// ---------- SCENE 4/5: retort plant ----------
+// ---------- SCENE 4/5: circular kiln plant (brick dome kilns in a row, shared condensate line) ----------
 const HERO = V(25, 0, 0);
+const KR = 2.75, KH = 3.2, DOME = .55, HA = Math.asin(1.6 / KR); // radius, wall height, dome flattening, half-angle of the mouth
 const pad = (() => {
-  const cv = document.createElement('canvas'); cv.width = cv.height = 256;
-  const x = cv.getContext('2d'); x.fillStyle = '#7c4a36'; x.fillRect(0, 0, 256, 256);
-  const r = rng(5);
-  for (let row = 0; row < 8; row++) for (let col = 0; col < 5; col++) {
-    const off = row % 2 ? 26 : 0; const h = 140 + r() * 40;
-    x.fillStyle = `hsl(${14 + r() * 8} ${45 + r() * 12}% ${38 + r() * 10}%)`;
-    x.fillRect(col * 52 - off + 2, row * 32 + 2, 48, 28);
-    x.fillRect(col * 52 - off + 2 + 260, row * 32 + 2, 48, 28);
-  }
-  const tex = new THREE.CanvasTexture(cv); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(10, 4); tex.colorSpace = THREE.SRGBColorSpace;
-  const p = mesh(new THREE.BoxGeometry(42, .2, 16), new THREE.MeshStandardMaterial({ map: tex, roughness: .95 }), 37, .1, 0.5, scene);
+  const p = mesh(new THREE.BoxGeometry(44, .12, 18), M(0xa89878, { roughness: 1 }), 37, .06, 0, scene);
   p.castShadow = false; return p;
 })();
-
-const cutPlane = new THREE.Plane(V(-1, 0, 0), 1e4);
-function makeRetort(hero) {
-  const R = group(scene);
-  const clip = hero ? { clippingPlanes: [cutPlane], clipShadows: true, side: THREE.DoubleSide } : {};
-  const housingM = new THREE.MeshStandardMaterial({ color: C.housing, roughness: .6, metalness: .35, flatShading: false, ...clip });
-  const shellM = new THREE.MeshStandardMaterial({ color: C.steel, roughness: .4, metalness: .65, flatShading: false, ...clip });
-  const housing = group(R);
-  mesh(new THREE.BoxGeometry(3.9, 1.95, 5), housingM, 0, .98, 0, housing);
-  mesh(cylZ(1.95, 5, 40), housingM, 0, 1.95, 0, housing);
-  mesh(new THREE.BoxGeometry(4.1, .14, 5.2), housingM, 0, .07, 0, housing);
-  // inner retort shell
-  const shell = group(R);
-  mesh(new THREE.CylinderGeometry(1.4, 1.4, 4.7, 36, 1, true).rotateX(Math.PI / 2), shellM, 0, 0, 0, shell);
-  mesh(new THREE.CircleGeometry(1.4, 36), shellM, 0, 0, -2.35, shell).rotation.y = Math.PI;
-  shell.position.set(0, 1.95, 0);
-  // rails inside for the cart
-  // front door (hinged at left edge)
-  const doorPivot = group(R, -1.62, 1.95, 2.56);
-  const door = group(doorPivot, 1.62, 0, 0);
-  mesh(cylZ(1.62, .14, 48), M(C.red, { roughness: .45, metalness: .2, flatShading: false }), 0, 0, 0, door);
-  const wheelM = M(0xd6d9dc, { metalness: .8, roughness: .3, flatShading: false });
-  for (let i = 0; i < 6; i++) {
-    const a = Math.PI / 2 + i * Math.PI / 3 + .2, rr = 1.42;
-    const w = mesh(new THREE.TorusGeometry(.18, .03, 6, 18), wheelM, Math.cos(a) * rr, Math.sin(a) * rr, .16, door);
-    mesh(new THREE.BoxGeometry(.34, .03, .03), wheelM, Math.cos(a) * rr, Math.sin(a) * rr, .16, door);
+function brickTex(rx, ry, seed) {
+  const cv = document.createElement('canvas'); cv.width = 256; cv.height = 128;
+  const x = cv.getContext('2d'); x.fillStyle = '#6e3a26'; x.fillRect(0, 0, 256, 128);
+  const r = rng(seed);
+  for (let row = 0; row < 8; row++) for (let col = -1; col < 9; col++) {
+    const off = row % 2 ? 16 : 0;
+    x.fillStyle = `hsl(${13 + r() * 9} ${42 + r() * 14}% ${36 + r() * 11}%)`;
+    x.fillRect(col * 32 + off + 1, row * 16 + 1, 30, 14);
   }
-  mesh(cylZ(.11, .04, 20), M(0xf4f4f4), 0, .55, .09, door);
-  mesh(new THREE.BoxGeometry(.32, .2, .03), M(0x222222), 0, 1.1, .08, door);
-  // pipe to condenser, condenser, legs, return gas, chimney
-  const cx = 3.5, cz = -1.5;
-  const toCond = bezierTube([V(0, 3.85, -1.8), V(0, 4.9, -1.8), V(.6, 5.4, -1.8), V(2.3, 5.45, -1.75), V(cx, 5.2, cz), V(cx, 4.35, cz)], .24, C.pipe, R);
-  const cond = group(R, cx, 0, cz);
-  mesh(new THREE.CylinderGeometry(.78, .78, 2.5, 28), M(C.pipe, { metalness: .5, roughness: .45, flatShading: false }), 0, 3.1, 0, cond);
-  mesh(new THREE.CylinderGeometry(.78, .14, .7, 28), M(C.pipe, { metalness: .5, roughness: .45, flatShading: false }), 0, 1.5, 0, cond);
-  for (const [lx, lz] of [[-.6, -.6], [.6, -.6], [-.6, .6], [.6, .6]]) mesh(new THREE.BoxGeometry(.09, 2.2, .09), M(0x555b61), lx, 1.1, lz, cond);
-  const drain = bezierTube([V(cx, 1.15, cz), V(cx, .95, cz + .4), V(cx, 1.3, cz + 1.4), V(cx, 1.25, cz + 1.9)], .06, 0x7d838a, R, 24);
-  const tank = group(R, cx, 0, cz + 2.3);
-  mesh(new THREE.BoxGeometry(1.05, 1.1, 1.05), new THREE.MeshStandardMaterial({ color: 0xf0efe9, transparent: true, opacity: .45, roughness: .3, depthWrite: false }), 0, .62, 0, tank).castShadow = false;
-  const liquid = mesh(new THREE.BoxGeometry(.96, 1, .96).translate(0, .5, 0), M(0x8a4b12, { roughness: .2, transparent: true, opacity: .92 }), 0, .1, 0, tank);
-  for (const [lx, lz] of [[-.5, -.5], [.5, -.5], [-.5, .5], [.5, .5]]) mesh(new THREE.BoxGeometry(.06, 1.2, .06), M(0x9aa0a6, { metalness: .6 }), lx, .62, lz, tank);
-  const ret = bezierTube([V(cx - .78, 2.4, cz), V(2.6, 2.3, cz + .2), V(2.7, .55, -.6), V(2.6, .5, 1.2), V(2.35, .5, 1.75)], .17, C.pipe, R);
-  const burner = mesh(new THREE.BoxGeometry(.55, .7, .7), M(0x3d4349, { metalness: .5 }), 2.2, .45, 1.75, R);
-  const chimney = group(R, 0, 0, .9);
-  mesh(new THREE.CylinderGeometry(.16, .16, 1.5, 14), M(C.pipe, { metalness: .5, roughness: .45, flatShading: false }), 0, 4.45, 0, chimney);
-  mesh(new THREE.CylinderGeometry(.3, .3, .06, 14), M(C.pipe), 0, 5.25, 0, chimney);
-  const parts = { R, housing, shell, doorPivot, door, toCond, cond, drain, tank, liquid, ret, burner, chimney, housingM, shellM };
+  const tex = new THREE.CanvasTexture(cv); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(rx, ry); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  return tex;
+}
+const TEX = { wall: brickTex(7, 2.4, 3), dome: brickTex(7, 1.6, 4), chim: brickTex(1, 5, 5), pil: brickTex(.7, 2, 6), top: brickTex(2.4, .4, 7) };
+const cutPlane = new THREE.Plane(V(-1, 0, 0), 1e4);
+const steelO = { metalness: .55, roughness: .4, flatShading: false };
+function makeKiln(hero) {
+  const R = group(scene);
+  const clip = hero ? { clippingPlanes: [cutPlane], clipShadows: true } : {};
+  const bm = (map, o = {}) => new THREE.MeshStandardMaterial({ map, roughness: .95, side: THREE.DoubleSide, ...clip, ...o });
+  const body = group(R);
+  mesh(new THREE.CylinderGeometry(KR, KR, KH, 48, 1, true, HA, Math.PI * 2 - 2 * HA), bm(TEX.wall), 0, KH / 2, 0, body);
+  mesh(new THREE.CylinderGeometry(KR - .3, KR - .3, KH, 48, 1, true, HA + .08, Math.PI * 2 - 2 * HA - .16), bm(TEX.wall, { color: 0x8a6a5a }), 0, KH / 2, 0, body);
+  const dome = mesh(new THREE.SphereGeometry(KR, 40, 14, 0, Math.PI * 2, 0, Math.PI / 2), bm(TEX.dome), 0, KH, 0, body); dome.scale.y = DOME;
+  const floor = mesh(new THREE.CircleGeometry(KR - .05, 40).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x8f8a84, roughness: 1, ...clip }), 0, .14, 0, body);
+  floor.castShadow = false;
+  // mouth: two brick piers, steel lintel, brick cap
+  const portal = group(R);
+  for (const sx of [-2, 2]) mesh(new THREE.BoxGeometry(.8, 3.05, 1.7), bm(TEX.pil), sx, 1.525, 2.2, portal);
+  mesh(new THREE.BoxGeometry(5, .22, 1.76), new THREE.MeshStandardMaterial({ color: 0x5b3424, roughness: .6, metalness: .3, ...clip }), 0, 3.16, 2.2, portal);
+  mesh(new THREE.BoxGeometry(4.8, .5, 1.7), bm(TEX.top), 0, 3.52, 2.2, portal);
+  // the mouth is walled up for the cycle
+  const seal = mesh(new THREE.BoxGeometry(3.2, 3.05, .3).translate(0, 1.525, 0), bm(TEX.pil, { color: 0xc9b39a }), 0, 0, 2.85, R);
+  // chimney
+  const chimney = mesh(new THREE.BoxGeometry(.9, 7.5, .9).translate(0, 3.75, 0), bm(TEX.chim), -3.75, 0, -2.2, R);
+  // vapour line: dome -> collector -> condensation tank (the hero's tank sits at the head of the row)
+  const pipe = bezierTube([V(0, 4.45, -1.4), V(0, 5.05, -2.5), V(0, 4.7, -3.9), V(0, 3.4, -4.6), V(0, 2.95, -4.6)], .17, 0xcfd5da, R, 48, steelO);
+  const parts = { R, body, portal, seal, chimney, pipe };
   if (!hero) return parts;
 
-  // burner flames under the shell (visible in the cutaway)
-  const flames = group(R, 0, 0, 0);
-  for (let i = 0; i < 9; i++) {
-    const f = new THREE.Mesh(new THREE.ConeGeometry(.16, .7, 7), new THREE.MeshBasicMaterial({ color: i % 2 ? 0xff7a18 : 0xffb347, transparent: true, opacity: .9 }));
-    f.position.set((i % 3 - 1) * .45, .35, -1.8 + Math.floor(i / 3) * 1.6); flames.add(f);
+  pipe.material = pipe.material.clone(); pipe.material.clippingPlanes = [cutPlane];
+  // condensation tank at the head of the row, fed by the collector
+  const TK = V(-5.8, 0, .4);
+  const toTank = bezierTube([V(0, 2.95, -4.6), V(-4.3, 2.95, -4.6), V(-5.8, 2.95, -3.3), V(-5.8, 2.95, -.6), V(-5.8, 2.6, .4), V(-5.8, 2.05, .4)], .17, 0xcfd5da, R, 40, steelO);
+  const tank = group(R, TK.x, 0, TK.z);
+  mesh(new THREE.BoxGeometry(1.5, .16, 1.5), M(0x6b4d2c), 0, .08, 0, tank);
+  mesh(new THREE.BoxGeometry(1.4, 1.75, 1.4), new THREE.MeshStandardMaterial({ color: 0xf3f2ee, transparent: true, opacity: .42, roughness: .3, depthWrite: false }), 0, 1.04, 0, tank).castShadow = false;
+  const liquid = mesh(new THREE.BoxGeometry(1.3, 1, 1.3).translate(0, .5, 0), M(0x8a4b12, { roughness: .2, transparent: true, opacity: .92 }), 0, .2, 0, tank);
+  for (const [lx, lz] of [[-.7, -.7], [.7, -.7], [-.7, .7], [.7, .7]]) mesh(new THREE.BoxGeometry(.06, 1.8, .06), M(0x9aa0a6, { metalness: .6 }), lx, 1.04, lz, tank);
+  // upright logs inside, loaded from the back to the front
+  const slots = [], rr = rng(91), sp = .3;
+  for (let row = 0, b = -2.42; b <= 2.42; b += sp * .87, row++) for (let a = -2.42; a <= 2.42; a += sp) {
+    const bx = a + (row % 2 ? sp / 2 : 0);
+    if (bx * bx + b * b > 2.42 * 2.42) continue;
+    slots.push([bx + (rr() - .5) * .04, b, .11 + rr() * .04]);
   }
-  const glow = new THREE.PointLight(0xff7a2a, 0, 9, 1.6); glow.position.set(0, 1.4, 0); R.add(glow);
+  slots.sort((p, q) => p[1] - q[1]);
+  const logs = new THREE.InstancedMesh(new THREE.CylinderGeometry(1, 1, LOG_L, 7), new THREE.MeshStandardMaterial({ color: C.wood, roughness: .9, flatShading: true, emissive: 0x000000 }), slots.length);
+  { const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3();
+    slots.forEach(([x, z, r], i) => { q.setFromEuler(new THREE.Euler((rr() - .5) * .05, rr() * 3, (rr() - .5) * .05)); m.compose(V(x, .16 + LOG_L / 2, z), q, s.set(r, 1, r)); logs.setMatrixAt(i, m); }); }
+  logs.castShadow = logs.receiveShadow = true; logs.userData.n = slots.length; logs.count = 0; R.add(logs);
+  const glow = new THREE.PointLight(0xff7a2a, 0, 9, 1.6); glow.position.set(0, 1.6, 0); R.add(glow);
   // probes (front, centre, back, gas outlet)
-  const probePos = [V(0, 3.9, 1.8), V(0, 3.9, .15), V(-.4, 3.9, -1.2), V(.24, 4.75, -1.8)];
+  const domeY = r => KH + DOME * Math.sqrt(KR * KR - r * r);
+  const probePos = [V(-.5, domeY(1.6), 1.5), V(-.5, domeY(.5), 0), V(-.5, domeY(1.6), -1.5), V(-.22, 5.0, -2.9)];
   const probes = probePos.map((p, i) => {
     const g = group(R, p.x, p.y, p.z);
     mesh(new THREE.CylinderGeometry(.06, .06, .45, 10), M(0xb9bec4, { metalness: .8 }), 0, .2, 0, g);
     const tip = mesh(new THREE.SphereGeometry(.1, 14, 10), new THREE.MeshStandardMaterial({ color: 0x331a08, emissive: 0xF08A24, emissiveIntensity: 0 }), 0, .45, 0, g);
-    if (i === 3) g.rotation.z = -Math.PI / 2;
+    if (i === 3) g.rotation.z = Math.PI / 2;
     return { g, tip };
   });
   // control box on a post with a live chart
-  const ctrl = group(R, -3.1, 0, 2.6);
+  const ctrl = group(R, -3.6, 0, 3.4);
   mesh(new THREE.BoxGeometry(.12, 1.6, .12), M(0x555b61), 0, .8, 0, ctrl);
   mesh(new THREE.BoxGeometry(.95, .7, .2), M(0xe9ebee, { metalness: .2, roughness: .5 }), 0, 1.85, 0, ctrl);
   const cv = document.createElement('canvas'); cv.width = 320; cv.height = 220;
@@ -351,24 +344,58 @@ function makeRetort(hero) {
   const screen = new THREE.Mesh(new THREE.PlaneGeometry(.8, .55), new THREE.MeshBasicMaterial({ map: ctex, toneMapped: false }));
   screen.position.set(0, 1.86, .105); ctrl.add(screen);
   const cables = probePos.map((p, i) => {
-    const a = p.clone().add(V(0, i === 3 ? 0 : .3, 0)), b = V(-3.1, 2.2, 2.6);
+    const a = p.clone().add(V(0, i === 3 ? 0 : .3, 0)), b = V(-3.6, 2.2, 3.4);
     const mid = a.clone().lerp(b, .5).add(V(0, 1.2, 0));
     return bezierTube([a, mid, b], .022, 0x1f2326, R, 32, { metalness: 0, roughness: .8 });
   });
-  // cart with basket on rails
-  const rails = group(R, 0, 0, 0);
-  for (const s of [-.55, .55]) mesh(new THREE.BoxGeometry(.08, .08, 9), M(0x8a8f95, { metalness: .7 }), s, .62, 6.6, rails);
-  for (let i = 0; i < 9; i++) mesh(new THREE.BoxGeometry(1.5, .08, .16), M(0x5a4632), 0, .55, 2.6 + i, rails);
-  const cart = group(R, 0, 0, 0);
-  const basket = makeBasket(cart, 0, 1.0, 0);
-  mesh(new THREE.BoxGeometry(1.9, .14, 4.5), M(0x5a6066, { metalness: .5 }), 0, .9, 0, cart);
-  for (const sz of [-1.8, 1.8]) for (const sx of [-.55, .55]) mesh(new THREE.CylinderGeometry(.18, .18, .1, 14).rotateZ(Math.PI / 2), M(0x2b2e31), sx, .74, sz, cart);
-  return { ...parts, flames, glow, probes, ctrl, ctex, cv, cables, cart, basket, rails };
+  return { ...parts, toTank, tank, liquid, logs, glow, probes, ctrl, ctex, cv, cables };
 }
-const hero = makeRetort(true);
+const hero = makeKiln(true);
 hero.R.position.copy(HERO);
-hero.door.traverse(o => { if (o.material) { o.material = o.material.clone(); o.material.clippingPlanes = [cutPlane]; o.material.side = THREE.DoubleSide; } });
-const others = [33, 41, 49].map(x => { const p = makeRetort(false); p.R.position.set(x, 0, 0); p.doorPivot.rotation.y = 0; return p; });
+const ROW = [32.5, 40, 47.5, 55];
+const others = ROW.map(x => { const p = makeKiln(false); p.R.position.set(x, 0, 0); p.seal.visible = true; return p; });
+// shared collector behind the row
+const collector = mesh(cylX(.2, ROW[ROW.length - 1] - HERO.x + 1, 14), M(0xcfd5da, steelO), (HERO.x + ROW[ROW.length - 1]) / 2 + .5, 2.95, -4.6, scene);
+// cut logs waiting by the kiln, and the charcoal patio in front of the row
+const plantStack = makeStack(scene, HERO.x - 9.4, .05, 7.6, 12, 7);
+const patio = mesh(new THREE.BoxGeometry(44, .03, 4).translate(0, .015, 0), M(0x2f2c2a, { roughness: 1 }), 37, .12, 10.2, scene); patio.castShadow = false;
+const coalHeap = group(scene, HERO.x + 1.5, 0, 10.2);
+{
+  const r = rng(61), n = 260;
+  const ch = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(.2, 0), M(C.charcoal, { roughness: .6, metalness: .1 }), n);
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3();
+  for (let i = 0; i < n; i++) { const a = r() * Math.PI * 2, rad = Math.sqrt(r()) * 1.6, h = (1 - rad / 1.6) * 1.0 + r() * .15; m.compose(p.set(Math.cos(a) * rad * 1.2, h, Math.sin(a) * rad * .7), q.setFromEuler(new THREE.Euler(r() * 3, r() * 3, r() * 3)), s.setScalar(.7 + r() * .8)); ch.setMatrixAt(i, m); }
+  ch.castShadow = ch.receiveShadow = true; coalHeap.add(ch);
+}
+
+// front loader with a log grab: carries a bundle of upright logs into the kiln
+function makeLoader() {
+  const T = group(scene);
+  const y = M(0xf0b323, { roughness: .55 }), d = M(0x2a2c2e), tyre = M(0x1d1d1f, { roughness: 1 });
+  mesh(new THREE.BoxGeometry(2.6, 1.1, 1.6), y, -.3, .95, 0, T);
+  mesh(new THREE.BoxGeometry(1.2, 1.25, 1.35), M(0x263238, { roughness: .2, metalness: .3 }), -.25, 2.1, 0, T);
+  mesh(new THREE.BoxGeometry(1.4, .1, 1.55), y, -.25, 2.78, 0, T);
+  for (const wx of [-1, .6]) for (const sz of [-.95, .95]) mesh(new THREE.CylinderGeometry(.48, .48, .38, 16).rotateX(Math.PI / 2), tyre, wx, .48, sz, T);
+  for (const sz of [-.88, .88]) mesh(new THREE.BoxGeometry(2.7, .2, .18), y, .35, 2.05, sz, T).rotation.z = -.28;
+  mesh(new THREE.BoxGeometry(.3, .3, 1.9), d, 1.65, 1.75, 0, T);
+  const grab = group(T, 1.95, 0, 0);
+  mesh(new THREE.BoxGeometry(.12, .9, 1.3), d, 0, 1.95, 0, grab);
+  for (const sz of [-.62, .62]) for (const gy of [1.45, 2.25]) mesh(new THREE.BoxGeometry(.9, .22, .12), d, .5, gy, sz, grab);
+  const bundle = new THREE.InstancedMesh(new THREE.CylinderGeometry(1, 1, LOG_L, 7), new THREE.MeshStandardMaterial({ color: C.wood, roughness: .9, flatShading: true }), 24);
+  { const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), r = rng(17); let i = 0;
+    for (let a = -.5; a <= .51; a += .25) for (let b = -.5; b <= .51; b += .25) { if (a * a + b * b > .33) continue; const rad = .11 + r() * .03; m.compose(V(.5 + a, 1.75, b), q.identity(), s.set(rad, 1, rad)); bundle.setMatrixAt(i++, m); }
+    bundle.count = i; }
+  bundle.castShadow = true; grab.add(bundle);
+  return { T, grab, bundle };
+}
+const loader = makeLoader();
+// one trip: stack -> kiln mouth -> back; u in 0..1
+const LD = { stack: V(HERO.x - 6.2, 0, 7.6), mouth: V(HERO.x, 0, 5.15), patio: V(HERO.x + 1.5, 0, 6.9) };
+function loaderTrip(u, from, to, yawFrom, yawTo) {
+  const go = ease(prog(u, .15, .48)), back = ease(prog(u, .62, .95)), k = go * (1 - back);
+  const p = from.clone().lerp(to, k); p.z += Math.sin(k * Math.PI) * 1.4;
+  return { p, yaw: lerp(yawFrom, yawTo, k), carry: u > .1 && u < .55 };
+}
 
 // telehandler (used at the plant and for export)
 function makeTelehandler() {
@@ -521,21 +548,21 @@ function cameraAt(t) {
 const SCENES = [
   { a: 6, b: 18.4, n: '01', title: 'Verificación técnica y legal del área', text: 'Antes de intervenir revisamos la documentación legal, el análisis satelital y el censo forestal en campo.' },
   { a: 18.4, b: 30.4, n: '02', title: 'Recolección y clasificación de la biomasa', text: 'Recogemos residuos forestales de origen legal y los clasificamos antes de procesarlos.' },
-  { a: 30.4, b: 40.8, n: '03', title: 'Procesamiento de la madera', text: 'Los troncos se cortan y preparan en el sitio para cargar las retortas.' },
-  { a: 40.8, b: 55, n: '04', title: 'Hornos con retorta metálica', text: 'Retortas metálicas diseñadas para controlar el proceso, recuperar condensables y aprovechar energéticamente los gases generados.' },
-  { a: 55, b: 74.6, n: '05', title: 'Carbonización controlada', text: 'La madera se carboniza en una retorta cerrada. Cada etapa se monitorea en tiempo real con cuatro sondas conectadas a Piroliswiss Control.' },
+  { a: 30.4, b: 40.8, n: '03', title: 'Procesamiento de la madera', text: 'Los troncos se cortan y preparan en el sitio para cargar los hornos.' },
+  { a: 40.8, b: 55, n: '04', title: 'Hornos circulares automatizados', text: 'Hornos circulares automatizados diseñados para controlar el proceso, recuperar condensables y aprovechar energéticamente los gases generados.' },
+  { a: 55, b: 74.6, n: '05', title: 'Carbonización controlada', text: 'La madera se carboniza en el horno cerrado. Cada etapa se monitorea en tiempo real con cuatro sondas conectadas a Piroliswiss Control.' },
   { a: 74.6, b: 84.6, n: '06', title: 'Separación de subproductos', text: 'El ácido piroleñoso se destina a decantación y maduración, los finos de carbón al proceso de briquetado y el carbón vegetal a almacenamiento protegido de humedad.' },
   { a: 84.6, b: 96.4, n: '07', title: 'Empaque, logística y exportación', text: 'Integramos empaque, almacenamiento y logística de despacho para llevar el producto final desde planta hasta clientes industriales y mercados internacionales.' },
 ];
 const EXTRA = {
   '01': [[8.5, 'Documentación legal'], [10.5, 'Análisis satelital'], [12.5, 'Censo forestal en campo']],
-  '04': [[49.6, 'Cuatro sondas por horno, conectadas a Piroliswiss Control'], [52, '+16 retortas metálicas por planta, proyectado. Planta 1 en desarrollo']],
+  '04': [[49.6, 'Cuatro sondas por horno, conectadas a Piroliswiss Control'], [52, '100 hornos por planta, proyectado. Planta 1 en desarrollo']],
   '07': [[87, 'A granel, big-bags de 400 kg y bolsas de 5, 10 y 30 kg']],
 };
 const PHASES = [
   { name: 'Secado', range: '< 200 °C', lo: 90, hi: 195, text: 'La madera pierde su humedad. El vapor de agua sale por la chimenea antes de que empiece la descomposición.' },
   { name: 'Torrefacción', range: '200–280 °C', lo: 200, hi: 278, text: 'La hemicelulosa se descompone y la madera se oscurece. Los primeros vapores se condensan como ácido piroleñoso.' },
-  { name: 'Carbonización', range: '280–450 °C', lo: 282, hi: 448, text: 'Celulosa y lignina se descomponen. El gas que no condensa vuelve al quemador y calienta la propia retorta.' },
+  { name: 'Carbonización', range: '280–450 °C', lo: 282, hi: 448, text: 'Celulosa y lignina se descomponen y liberan vapores y gases. Los vapores se condensan como ácido piroleñoso.' },
   { name: 'Refinado', range: '450–550 °C', lo: 452, hi: 546, text: 'Se expulsan los últimos volátiles y sube el carbono fijo. Sale un carbón más estable y de calidad constante.' },
 ];
 const PH0 = 59.6, PHL = 3.6; // phase timing
@@ -647,60 +674,73 @@ function renderAt(t) {
   const fillA = Math.floor(basketA.userData.n * (0.25 + .75 * prog(t, 31.6, 39.6)));
   basketA.userData.billets.count = fillA;
 
-  // scene 4: build the retort
-  const hk = ease(prog(t, 41.6, 43.6));      // pad + shell lowered
-  const kh = ease(prog(t, 43.2, 45.6));      // housing rises
-  const kd = ease(prog(t, 45.4, 46.6));      // door appears
-  const kp = prog(t, 46.2, 48.6);            // pipes and condenser
+  // scene 4: build the kiln
+  const kb = ease(prog(t, 41.6, 43.8));      // walls rise
+  const kdm = ease(prog(t, 43.4, 45.2));     // dome closes
+  const kpo = easeOut(prog(t, 44.6, 45.8));  // mouth piers and lintel
+  const kp = prog(t, 45.6, 48.4);            // chimney, vapour line, tank
   const kc = prog(t, 48.8, 50.6);            // probes + cables
-  const built = t > 41.4;
-  hero.R.visible = built || t > 30;
-  hero.shell.position.y = 1.95 + (1 - hk) * 7; hero.shell.visible = t > 41.4;
-  hero.housing.scale.y = Math.max(kh, .001); hero.housing.visible = kh > 0;
-  hero.door.visible = kd > 0; hero.door.scale.setScalar(Math.max(kd, .001));
-  growTube(hero.toCond, kp * 1.3); growTube(hero.ret, (kp - .2) * 1.4); growTube(hero.drain, (kp - .5) * 2);
-  hero.cond.scale.y = Math.max(easeOut(prog(kp, 0, .6)), .001);
-  hero.tank.scale.setScalar(Math.max(easeOut(prog(kp, .4, 1)), .001));
-  hero.chimney.scale.y = Math.max(easeOut(prog(kp, .2, .7)), .001);
-  hero.burner.scale.setScalar(Math.max(easeOut(prog(kp, .5, 1)), .001));
+  hero.R.visible = t > 41.4;
+  const wallsK = Math.max(kb, .001);
+  hero.body.children[0].scale.y = wallsK; hero.body.children[0].position.y = KH / 2 * wallsK;
+  hero.body.children[1].scale.y = wallsK; hero.body.children[1].position.y = KH / 2 * wallsK;
+  hero.body.children[2].scale.set(Math.max(kdm, .001), DOME * Math.max(kdm, .001), Math.max(kdm, .001)); hero.body.children[2].visible = kdm > 0;
+  hero.portal.scale.y = Math.max(kpo, .001); hero.portal.visible = kpo > 0;
+  hero.chimney.scale.y = Math.max(easeOut(prog(kp, 0, .5)), .001);
+  growTube(hero.pipe, kp * 1.6); growTube(hero.toTank, (kp - .35) * 1.8);
+  hero.tank.scale.setScalar(Math.max(easeOut(prog(kp, .55, 1)), .001));
   hero.cables.forEach((c, i) => growTube(c, prog(kc, i * .12, .5 + i * .12)));
   hero.ctrl.scale.setScalar(Math.max(easeOut(prog(t, 48.4, 49.2)), .001));
-  others.forEach((o, i) => { const k = easeOut(prog(t, 51.6 + i * .35, 52.6 + i * .35)); o.R.scale.setScalar(Math.max(k, .001)); o.R.visible = k > 0; });
-  // door: open for loading, closed during the cycle, open again to unload
-  const open = Math.max(prog(t, 46.6, 47.4) * (1 - prog(t, 57.2, 58.2)), prog(t, 74.6, 75.4));
-  hero.doorPivot.rotation.y = -1.95 * ease(open);
-  // cart in / out
-  const cin = ease(prog(t, 55.4, 57.2)), cout = ease(prog(t, 75.2, 77.2));
-  hero.cart.position.z = 6.2 * (1 - cin) + 6.2 * cout;
-  hero.cart.visible = t > 49.5;
-  hero.rails.visible = t > 49.5;
-  hero.rails.scale.z = 1;
+  const rowK = i => easeOut(prog(t, 51.6 + i * .35, 52.6 + i * .35));
+  others.forEach((o, i) => { const k = rowK(i); o.R.scale.setScalar(Math.max(k, .001)); o.R.visible = k > 0; });
+  collector.scale.x = Math.max(rowK(3), .001); collector.position.x = HERO.x + (ROW[3] - HERO.x + 1) * collector.scale.x / 2; collector.visible = rowK(0) > 0;
+  // loading: two trips with the log grab, then the mouth is walled up
+  const TRIPS = [[49.8, 53.4], [53.4, 57.0]];
+  let lp = { p: LD.stack.clone(), yaw: Math.PI, carry: false }, fill = 0;
+  TRIPS.forEach(([a, b], i) => {
+    if (t >= a && t < b) lp = loaderTrip(prog(t, a, b), LD.stack, LD.mouth, Math.PI, Math.PI / 2);
+    fill += .5 * ease(prog(t, lerp(a, b, .45), lerp(a, b, .58)));
+  });
+  // unloading: charcoal out to the patio
+  const UN = [75.0, 77.8];
+  if (t >= UN[0]) {
+    const u = prog(t, UN[0], UN[1]);
+    const goIn = ease(prog(u, 0, .3)), goOut = ease(prog(u, .4, .85));
+    const p = LD.stack.clone().lerp(LD.mouth, goIn).lerp(LD.patio, goOut);
+    lp = { p, yaw: lerp(lerp(Math.PI, Math.PI / 2, goIn), -Math.PI / 2, goOut), carry: u > .3 && u < .9 };
+    fill = 1 - ease(prog(u, .28, .4)) * .5;
+  }
+  loader.T.position.copy(lp.p); loader.T.rotation.y = lp.yaw;
+  loader.T.visible = t > 49.4 && t < 78.2;
+  loader.bundle.visible = lp.carry;
+  hero.logs.count = Math.round(hero.logs.userData.n * clamp(fill));
+  const sealK = ease(prog(t, 57.0, 57.8)) * (1 - ease(prog(t, 74.6, 75.1)));
+  hero.seal.scale.y = Math.max(sealK, .001); hero.seal.visible = sealK > 0;
   // carbonisation state
   const pp = clamp((t - PH0) / PHL, 0, 4);
-  const inst = hero.basket.userData.billets;
+  const inst = hero.logs;
   woodState(pp, inst.material.color, inst.material.emissive);
-  inst.material.emissiveIntensity = t < 74.6 ? .38 : 0;
+  inst.material.emissiveIntensity = t < 74.6 ? .45 : 0;
+  woodState(t > 75 ? 4 : 0, loader.bundle.material.color, cB);
   // cutaway reveal
   const rv = ease(prog(t, 57.8, 59.4)) * (1 - ease(prog(t, 73.6, 74.6)));
   cutPlane.constant = HERO.x + .02 + (1 - rv) * 6;
-  // flames / glow
   const heat = t > 58 && t < 74.4 ? (pp < 1 ? .5 + pp * .2 : pp < 3 ? .8 : .5) : 0;
-  hero.flames.children.forEach((f, i) => { const fl = .75 + .25 * Math.sin(t * 17 + i * 2.1); f.scale.set(1, Math.max(heat * fl * 1.2, .001), 1); f.visible = heat > 0; });
   hero.glow.intensity = heat * 30 * rv + heat * 4;
   // probes
   hero.probes.forEach((p, i) => { const k = easeOut(prog(t, 49 + i * .25, 49.6 + i * .25)); p.g.scale.setScalar(Math.max(k, .001)); p.tip.material.emissiveIntensity = k * (1.2 + (heat ? Math.sin(t * 6 + i) * .6 + 1 : 0)); });
   // acid tank level
-  hero.liquid.scale.y = Math.max(.05 + .75 * prog(t, PH0 + PHL * .8, PH0 + PHL * 4), .05);
+  hero.liquid.scale.y = Math.max(.05 + 1.3 * prog(t, PH0 + PHL * .8, PH0 + PHL * 4), .05);
   // particles
   const steamK = t > PH0 - .4 && pp < 1.15 ? 1 : 0;
-  const chimTop = HERO.clone().add(V(0, 5.3, .9));
+  const chimTop = HERO.clone().add(V(-3.75, 7.6, -2.2));
   setStream(P.steam, steamK, i => { const u = frac(i / 70 + t * .35); const r = rng(i * 7 + 1); return { p: chimTop.clone().add(V((r() - .5) * u * 2.4 + u * 1.2, u * 5, (r() - .5) * u * 2.4)), s: .5 + u * 1.6 }; });
   const vapK = pp > .85 && pp < 3.9 && t < 74.4 ? 1 : 0;
-  setStream(P.vapour, vapK, i => { const u = frac(i / 60 + t * .45); const q = hero.toCond.userData.curve.getPointAt(u).add(HERO); return { p: q, s: 1 }; });
-  const gasK = pp > 1.9 && pp < 4 && t < 74.4 ? 1 : 0;
-  setStream(P.gas, gasK, i => { const u = frac(i / 50 + t * .5); const q = hero.ret.userData.curve.getPointAt(u).add(HERO); return { p: q, s: 1 }; });
+  setStream(P.vapour, vapK, i => { const u = frac(i / 60 + t * .45); const c = u < .5 ? hero.pipe.userData.curve.getPointAt(u * 2) : hero.toTank.userData.curve.getPointAt(u * 2 - 1); return { p: c.add(HERO), s: 1 }; });
+  setStream(P.gas, 0, () => null);
   const dripK = pp > 1 && t < 74.4 ? 1 : 0;
-  setStream(P.drip, dripK, i => { const u = frac(i / 10 + t * .9); const q = hero.drain.userData.curve.getPointAt(u).add(HERO); return { p: q, s: 1.6 }; });
+  const drip0 = HERO.clone().add(V(-5.8, 2.0, .4));
+  setStream(P.drip, dripK, i => { const u = frac(i / 10 + t * .9); return { p: drip0.clone().add(V(0, -u * .9, 0)), s: 1.6 }; });
   setStream(P.smoke, 0, () => null);
   // control screen
   if (t > 48 && t < 76) drawControl(t, pp);
@@ -711,7 +751,7 @@ function renderAt(t) {
   tele.T.position.copy(teleStart).lerp(teleEnd, ease(tt));
   tele.T.rotation.y = lerp(Math.PI, 2 * Math.PI, ease(prog(tt, .1, .8)));
   tele.boom.rotation.z = lerp(.05, .32, ease(prog(tt, .5, 1)));
-  if (t < 85) { tele.T.position.set(HERO.x - 10, 0, 10); tele.T.rotation.y = -Math.PI / 5; tele.boom.rotation.z = .1; }
+  if (t < 85) { tele.T.position.copy(teleStart); tele.T.rotation.y = Math.PI; tele.boom.rotation.z = .05; }
   carried.visible = t > 86 && t < 90.4;
   if (carried.visible) { tele.forks.updateMatrixWorld(true); carried.position.copy(V(.75, -.82, 0).applyMatrix4(tele.forks.matrixWorld)); carried.quaternion.copy(tele.T.quaternion); }
   bigbags[5].visible = t < 86;
@@ -721,11 +761,11 @@ function renderAt(t) {
   hud(t);
   // labels
   const L = (k, txt, pos, a, b) => label(k, txt, pos, fade(t, a, b, .4));
-  L('ret', 'Retorta metálica', HERO.clone().add(V(-.2, 4.3, 1.6)), 47.4, 51);
-  L('cond', 'Recuperación de condensables', HERO.clone().add(V(3.5, 6.3, -1.5)), 48.2, 51);
-  L('ctrl', 'Piroliswiss Control', HERO.clone().add(V(-3.1, 2.75, 2.6)), 49.4, 51.4);
-  L('gas', 'Gas no condensable → quemador', HERO.clone().add(V(2.7, 1.3, 1.4)), 66.6, 73.6);
-  L('acid', 'Ácido piroleñoso', HERO.clone().add(V(3.5, 1.6, .8)), 63, 73.6);
+  L('ret', 'Horno circular automatizado', HERO.clone().add(V(-.2, 5.5, 1.2)), 46.2, 51);
+  L('cond', 'Recuperación de condensables', HERO.clone().add(V(-5.8, 2.7, .4)), 47.8, 51);
+  L('ctrl', 'Piroliswiss Control', HERO.clone().add(V(-3.6, 2.75, 3.4)), 49.4, 51.4);
+  L('acid', 'Vapores al tanque de ácido piroleñoso', HERO.clone().add(V(2.4, 4.3, -3.4)), 63, 73.6);
+  L('patio', 'Patio de carbón', HERO.clone().add(V(1.5, 2.2, 10.2)), 76.6, 78.2);
   L('coal', 'Carbón vegetal', BY.clone().add(V(-6, 4.3, 0)), 78.2, 84.4);
   L('acid2', 'Ácido piroleñoso', BY.clone().add(V(2.1, 2, 0)), 78.6, 84.4);
   L('brq', 'Briquetas', BY.clone().add(V(9.3, 2.8, -.3)), 79, 84.4);

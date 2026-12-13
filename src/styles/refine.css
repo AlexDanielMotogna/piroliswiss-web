@@ -1,0 +1,48 @@
+/* Refinement proposal (2026-11-29, free rein from the owners, design only, to be approved or undone).
+   Apple's restraint (apple-hig skill: color.md, materials.md, branding.md): a white page, linked tiles in a quiet
+   grey fill with no shadows, tables as hairline rows on the page instead of boxes, one larger radius, slightly
+   looser display type, a grey footer. Shadows are kept only on what floats (dropdowns, cookie notice).
+   Remove this file's import in Base.astro to undo it all. */
+
+:root { --tile: #F5F5F7; --tile-2: #EDEDF0; --r-card: 18px; --line: rgb(var(--ink-rgb) / .12); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --tile: #1C1F21; --tile-2: #24282A; --line: rgb(255 255 255 / .12); } }
+:root[data-theme="dark"] { --tile: #1C1F21; --tile-2: #24282A; --line: rgb(255 255 255 / .12); }
+
+/* page and type */
+body { background: var(--paper); }
+.h-xl { letter-spacing: -.035em; line-height: 1; }
+.h-l, .sec-head .h-l { letter-spacing: -.03em; line-height: 1.04; }
+.h-m { letter-spacing: -.02em; }
+.top { --chrome: rgb(var(--paper-rgb) / .8); }
+
+/* linked tiles: grey fill, no shadow, no lift; the picture answers the pointer instead */
+.home-prod-grid a, .explore a, .person, .prod-index a, .prod-index a + a, .ft-index a, .ft-index a + a, .apps, .control-points li, .control-points li:first-child {
+  background: var(--tile); box-shadow: none; border: 0; }
+.home-prod-grid a, .explore a, .person { transition: background-color .2s var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  .explore a:hover, .home-prod-grid a:hover, .people .person:hover, .prod-index a:hover, .ft-index a:hover { box-shadow: none; transform: none; background: var(--tile-2); }
+}
+.explore a:active, .home-prod-grid a:active { transform: scale(.99); }
+
+/* tables: hairline rows on the page, no box */
+.sheet, .ft-table { background: none; box-shadow: none; border-radius: 0; border-top: 1px solid var(--ink); }
+:is(.sheet, .ft-table) :is(th, td) { border-radius: 0 !important; }
+.sheet th, .sheet td, .ft-table th, .ft-table td { padding-inline: 0 16px; border-top-color: var(--line); }
+.sheet tr:first-child > *, .ft-table tbody tr:first-child > * { border-top: 0; }
+.ft-table thead th { background: none; border-bottom: 1px solid var(--line); padding-top: 12px; color: var(--slate); }
+.ctable-box { background: none; box-shadow: none; padding: 0; border-radius: 0; border-top: 1px solid var(--ink); }
+.ctable th, .ctable td { border-bottom-color: var(--line); }
+.ctable thead th { background: none; border-radius: 0 !important; color: var(--slate); border-bottom: 1px solid var(--line); }
+.feat { background: none; box-shadow: none; border-radius: 0; border-top: 1px solid var(--ink); }
+.feat li { padding-inline: 0; border-top-color: var(--line); }
+
+/* footer: Apple's quiet grey */
+footer { background: var(--tile); box-shadow: none; }
+
+/* increased contrast keeps a visible edge on tiles */
+@media (prefers-contrast: more) {
+  .home-prod-grid a, .explore a, .person, .prod-index a, .ft-index a, .apps, .control-points li { outline: 1px solid var(--ink); }
+}
+
+/* company data: the table now carries the top line, so its column drops its own (no double rule) */
+.facts { border-top: 0; padding-top: 0; }

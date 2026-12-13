@@ -15,7 +15,7 @@
     "unit": "吨 / 月",
     "figureLabel": "单厂产能",
     "facts": [
-      "每座工厂 16 台以上金属干馏炉",
+      "每座工厂 100 台自动化圆形炭化炉",
       "精选高密度硬木",
       "受控工业炭化",
       "固定碳 80–⁠85%"
@@ -24,7 +24,7 @@
   "video": {
     "label": "工艺视频",
     "title": "完整流程：从区域核查到发货。",
-    "lede": "以动画演示七个环节：区域核查、生物质收集、木材加工、金属干馏炉、受控炭化、副产品分离和出口。",
+    "lede": "以动画演示七个环节：区域核查、生物质收集、木材加工、自动化圆形炭化炉、受控炭化、副产品分离和出口。",
     "src": "/video/piroliswiss-proceso-es.mp4",
     "poster": "09-video/proceso-poster",
     "tag": "示意渲染 / 规划中。温度仅为示意。",
@@ -37,7 +37,7 @@
     "items": [
       {
         "title": "工业炭化技术",
-        "text": "金属干馏炉专为控制工艺、回收可冷凝物并将产生的气体作为能源利用而设计。"
+        "text": "自动化圆形炭化炉专为控制工艺、回收可冷凝物并将产生的气体作为能源利用而设计。"
       },
       {
         "title": "实时温度控制",
@@ -276,29 +276,26 @@
   "process": {
     "label": "工艺",
     "title": "每一个炭化周期，都有精确的温度与工艺控制。",
-    "lede": "木材在封闭的干馏炉中通过受控热工艺炭化。每个阶段都由连接 Piroliswiss Control 的四个探头实时监测，确保每个周期的精度、效率和均匀性。",
+    "lede": "木材在自动化圆形炭化炉中通过受控热工艺炭化。每个阶段都由连接 Piroliswiss Control 的四个探头实时监测，确保每个周期的精度、效率和均匀性。",
     "ui": {
-      "stage": "干馏炉内部 / 第 {n} 阶段，共 4 阶段",
+      "stage": "炭化炉内部 / 第 {n} 阶段，共 4 阶段",
       "chimney": "烟囱",
-      "retort": "钢制干馏炉",
-      "condenser": "冷凝器",
+      "retort": "炭化炉",
       "acid": "木醋液",
-      "burner": "燃烧器",
       "gasOut": "出气口",
-      "returnGas": "不可冷凝气体 → 燃烧器",
       "phase": "阶段",
       "outputs": "出炉产物",
       "reads": "Piroliswiss Control 读数",
-      "door": "炉门温度表",
+      "door": "炉温",
       "note": "各阶段温度为示意值。",
-      "aria": "干馏炉处于{phase}阶段；探头温度 {t} °C",
+      "aria": "炭化炉处于{phase}阶段；探头温度 {t} °C",
       "phasesLabel": "热解阶段"
     },
     "outputs": {
       "steam": "水蒸气",
       "acid": "木醋液",
-      "gas": "可燃气 → 燃烧器",
-      "gasres": "残余气 → 燃烧器",
+      "gas": "不可冷凝气体",
+      "gasres": "残余气体",
       "charcoal": "木炭"
     },
     "bracket": "木醋液冷凝 / 200–⁠400 °C",
@@ -318,7 +315,7 @@
       {
         "name": "炭化",
         "range": "280–⁠450 °C",
-        "text": "纤维素和木质素分解。不可冷凝的气体回到燃烧器，为干馏炉自身供热。",
+        "text": "纤维素和木质素分解，释放蒸气和气体。蒸气冷凝为木醋液。",
         "wood": "炭化中"
       },
       {
@@ -332,7 +329,7 @@
   "control": {
     "label": "控制与可追溯性",
     "title": "每个周期，智能监控。",
-    "lede": "Piroliswiss Control 是我们的炉窑监督与监控系统。它实时记录每台干馏炉的温度，检测周期中的偏差，并保存每一炉的热曲线，以确保可追溯性、可控性和运行一致性。",
+    "lede": "Piroliswiss Control 是我们的炉窑监督与监控系统。它实时记录每台炭化炉的温度，检测周期中的偏差，并保存每一炉的热曲线，以确保可追溯性、可控性和运行一致性。",
     "slides": [
       {
         "img": "control-all",
@@ -390,13 +387,14 @@
         "img": "05-modelo-operativo/2-procesamiento-madera",
         "alt": "切好待装炉的木柴",
         "title": "木材加工",
-        "text": "原木在现场切割和整备，用于装入干馏炉。"
+        "text": "原木在现场切割和整备，用于装入炭化炉。"
       },
       {
-        "img": "06-retorta-vs-horno/retorta-foto",
-        "alt": "工厂中的金属干馏炉",
+        "img": "10-horno-circular/horno-circular",
+        "alt": "圆形炭化炉效果图，含烟囱、气体管道和木醋液储罐",
         "title": "工业炭化",
-        "text": "在金属干馏炉中进行受控热解。"
+        "text": "在自动化圆形炭化炉中进行受控热解。",
+        "note": "规划中 / 效果图"
       },
       {
         "img": "05-modelo-operativo/4-separacion-subproductos",
@@ -415,12 +413,12 @@
   "compare": {
     "img": "06-retorta-vs-horno/horno-de-barro",
     "alt": "正在运行的传统泥窑",
-    "caption": "当地的通行做法：用泥封口、凭肉眼判断的砖窑。",
-    "label": "干馏炉 vs. 砖窑",
+    "caption": "当地的通行做法：用泥封口、凭肉眼判断的手工窑。",
+    "label": "自动化圆形炭化炉 vs. 传统炭窑",
     "title": "从传统炭窑到工业化炭化",
     "rowHead": "对比项",
-    "us": "Piroliswiss 干馏炉",
-    "them": "砖窑",
+    "us": "自动化圆形炭化炉",
+    "them": "传统炭窑",
     "rows": [
       {
         "k": "温度",
@@ -451,7 +449,7 @@
   },
   "ops": {
     "label": "运营",
-    "title": "木材、干馏炉与木炭。",
+    "title": "木材、炭化炉与木炭。",
     "photos": [
       {
         "img": "07-operaciones/foto-1",
@@ -504,19 +502,19 @@
     ],
     "phases": [
       {
-        "img": "08-escalabilidad/planta-1",
-        "alt": "第 1 座工厂及干馏炉效果图",
+        "img": "10-horno-circular/planta-hornos",
+        "alt": "第 1 座工厂效果图，圆形炭化炉成排布置",
         "tag": "第 1 座工厂 / 开发中 / 效果图",
         "planned": false,
         "title": "第一座工厂",
         "lines": [
-          "16 台以上金属干馏炉，可连续运行",
+          "100 台自动化圆形炭化炉",
           "木炭产能 1,800+ 吨/月"
         ]
       },
       {
-        "img": "08-escalabilidad/expansion-modular",
-        "alt": "带干馏炉的模块化工厂效果图",
+        "img": "10-horno-circular/hilera-hornos",
+        "alt": "成排圆形炭化炉效果图",
         "tag": "第 2–⁠5 座工厂 / 规划中 / 效果图",
         "planned": true,
         "title": "模块化扩张",

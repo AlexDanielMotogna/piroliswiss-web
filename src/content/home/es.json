@@ -15,7 +15,7 @@
     "unit": "t / mes",
     "figureLabel": "Capacidad de producción por planta",
     "facts": [
-      "+16 retortas metálicas por planta",
+      "100 hornos circulares automatizados por planta",
       "Maderas duras seleccionadas de alta densidad",
       "Carbonización industrial controlada",
       "80–⁠85 % de carbono fijo"
@@ -24,7 +24,7 @@
   "video": {
     "label": "Video del proceso",
     "title": "El proceso completo, de la verificación del área al despacho.",
-    "lede": "Un recorrido animado por las siete etapas: verificación del área, recolección de biomasa, procesamiento de la madera, hornos con retorta metálica, carbonización controlada, separación de subproductos y exportación.",
+    "lede": "Un recorrido animado por las siete etapas: verificación del área, recolección de biomasa, procesamiento de la madera, hornos circulares automatizados, carbonización controlada, separación de subproductos y exportación.",
     "src": "/video/piroliswiss-proceso-es.mp4",
     "poster": "09-video/proceso-poster",
     "tag": "Render ilustrativo / Planificado. Temperaturas ilustrativas.",
@@ -37,7 +37,7 @@
     "items": [
       {
         "title": "Tecnología de carbonización industrial",
-        "text": "Retortas metálicas diseñadas para controlar el proceso, recuperar condensables y aprovechar energéticamente los gases generados."
+        "text": "Hornos circulares automatizados diseñados para controlar el proceso, recuperar condensables y aprovechar energéticamente los gases generados."
       },
       {
         "title": "Control térmico en tiempo real",
@@ -276,29 +276,26 @@
   "process": {
     "label": "Proceso",
     "title": "Precisión térmica y control de proceso en cada ciclo de carbonización.",
-    "lede": "La madera se carboniza en una retorta cerrada mediante un proceso térmico controlado. Cada etapa es monitoreada en tiempo real por cuatro sondas conectadas a Piroliswiss Control, garantizando precisión, eficiencia y uniformidad en cada ciclo.",
+    "lede": "La madera se carboniza en hornos circulares automatizados mediante un proceso térmico controlado. Cada etapa es monitoreada en tiempo real por cuatro sondas conectadas a Piroliswiss Control, garantizando precisión, eficiencia y uniformidad en cada ciclo.",
     "ui": {
-      "stage": "Interior de la retorta / fase {n} de 4",
+      "stage": "Interior del horno / fase {n} de 4",
       "chimney": "Chimenea",
-      "retort": "Retorta de acero",
-      "condenser": "Condensador",
+      "retort": "Horno",
       "acid": "Ácido piroleñoso",
-      "burner": "Quemador",
       "gasOut": "Salida de gases",
-      "returnGas": "Gas no condensable → quemador",
       "phase": "Fase",
       "outputs": "Qué sale del horno",
       "reads": "Lectura en Piroliswiss Control",
-      "door": "Termómetro de puerta",
+      "door": "Temperatura del horno",
       "note": "Temperaturas ilustrativas por fase.",
-      "aria": "Retorta en fase de {phase}; sondas a {t} °C",
+      "aria": "Horno en fase de {phase}; sondas a {t} °C",
       "phasesLabel": "Fases de la pirólisis"
     },
     "outputs": {
       "steam": "Vapor de agua",
       "acid": "Ácido piroleñoso",
-      "gas": "Gas combustible → quemador",
-      "gasres": "Gas residual → quemador",
+      "gas": "Gas no condensable",
+      "gasres": "Gas residual",
       "charcoal": "Carbón vegetal"
     },
     "bracket": "Condensación del ácido piroleñoso / 200–⁠400 °C",
@@ -318,7 +315,7 @@
       {
         "name": "Carbonización",
         "range": "280–⁠450 °C",
-        "text": "Celulosa y lignina se descomponen. El gas que no condensa vuelve al quemador y calienta la propia retorta.",
+        "text": "Celulosa y lignina se descomponen y liberan vapores y gases. Los vapores se condensan como ácido piroleñoso.",
         "wood": "Carbonizando"
       },
       {
@@ -332,7 +329,7 @@
   "control": {
     "label": "Control y trazabilidad",
     "title": "Monitoreo inteligente en cada ciclo.",
-    "lede": "Piroliswiss Control es nuestro sistema de supervisión y monitoreo de hornos. Registra en tiempo real la temperatura de cada retorta, detecta desviaciones durante el ciclo y almacena la curva térmica de cada carga para asegurar trazabilidad, control y consistencia operativa.",
+    "lede": "Piroliswiss Control es nuestro sistema de supervisión y monitoreo de hornos. Registra en tiempo real la temperatura de cada horno, detecta desviaciones durante el ciclo y almacena la curva térmica de cada carga para asegurar trazabilidad, control y consistencia operativa.",
     "slides": [
       {
         "img": "control-all",
@@ -390,13 +387,14 @@
         "img": "05-modelo-operativo/2-procesamiento-madera",
         "alt": "Leña cortada lista para la carga",
         "title": "Procesamiento de la madera",
-        "text": "Los troncos se cortan y preparan en el sitio para cargar las retortas."
+        "text": "Los troncos se cortan y preparan en el sitio para cargar los hornos."
       },
       {
-        "img": "06-retorta-vs-horno/retorta-foto",
-        "alt": "Hornos metálicos de retorta en planta",
+        "img": "10-horno-circular/horno-circular",
+        "alt": "Render de un horno circular con chimenea, tubería de gases y tanque de ácido piroleñoso",
         "title": "Carbonización industrial",
-        "text": "Pirólisis controlada en retortas metálicas."
+        "text": "Pirólisis controlada en hornos circulares automatizados.",
+        "note": "Planificado / Render"
       },
       {
         "img": "05-modelo-operativo/4-separacion-subproductos",
@@ -415,12 +413,12 @@
   "compare": {
     "img": "06-retorta-vs-horno/horno-de-barro",
     "alt": "Horno tradicional de barro en funcionamiento",
-    "caption": "El estándar regional: un horno de ladrillo, sellado con barro y controlado a ojo.",
-    "label": "Retorta vs. horno de ladrillo",
+    "caption": "El estándar regional: un horno artesanal, sellado con barro y controlado a ojo.",
+    "label": "Horno circular automatizado vs. horno tradicional",
     "title": "Del horno tradicional a la carbonización industrial",
     "rowHead": "Criterio",
-    "us": "Retorta Piroliswiss",
-    "them": "Horno de ladrillo",
+    "us": "Horno circular automatizado",
+    "them": "Horno tradicional",
     "rows": [
       {
         "k": "Temperatura",
@@ -451,7 +449,7 @@
   },
   "ops": {
     "label": "Operaciones",
-    "title": "Madera, retortas y carbón.",
+    "title": "Madera, hornos y carbón.",
     "photos": [
       {
         "img": "07-operaciones/foto-1",
@@ -504,19 +502,19 @@
     ],
     "phases": [
       {
-        "img": "08-escalabilidad/planta-1",
-        "alt": "Render de la Planta 1 con hornos de retorta",
+        "img": "10-horno-circular/planta-hornos",
+        "alt": "Render de la Planta 1 con hornos circulares en hilera",
         "tag": "Planta 1 / En desarrollo / Render",
         "planned": false,
         "title": "Primera planta",
         "lines": [
-          "+16 hornos metálicos de retorta para operación continua",
+          "100 hornos circulares automatizados",
           "+1.800 t/mes de carbón vegetal"
         ]
       },
       {
-        "img": "08-escalabilidad/expansion-modular",
-        "alt": "Render de planta modular con hornos de retorta",
+        "img": "10-horno-circular/hilera-hornos",
+        "alt": "Render de una hilera de hornos circulares",
         "tag": "Plantas 2–⁠5 / Planificado / Render",
         "planned": true,
         "title": "Expansión modular",

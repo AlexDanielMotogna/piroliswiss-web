@@ -15,7 +15,7 @@
     "unit": "t / mês",
     "figureLabel": "Capacidade de produção por planta",
     "facts": [
-      "+16 retortas metálicas por planta",
+      "100 fornos circulares automatizados por planta",
       "Madeiras duras selecionadas de alta densidade",
       "Carbonização industrial controlada",
       "80–⁠85% de carbono fixo"
@@ -24,7 +24,7 @@
   "video": {
     "label": "Vídeo do processo",
     "title": "O processo completo, da verificação da área ao despacho.",
-    "lede": "Um percurso animado pelas sete etapas: verificação da área, coleta de biomassa, processamento da madeira, fornos com retorta metálica, carbonização controlada, separação de subprodutos e exportação.",
+    "lede": "Um percurso animado pelas sete etapas: verificação da área, coleta de biomassa, processamento da madeira, fornos circulares automatizados, carbonização controlada, separação de subprodutos e exportação.",
     "src": "/video/piroliswiss-proceso-es.mp4",
     "poster": "09-video/proceso-poster",
     "tag": "Render ilustrativo / Planejado. Temperaturas ilustrativas.",
@@ -37,7 +37,7 @@
     "items": [
       {
         "title": "Tecnologia de carbonização industrial",
-        "text": "Retortas metálicas projetadas para controlar o processo, recuperar condensáveis e aproveitar energeticamente os gases gerados."
+        "text": "Fornos circulares automatizados projetados para controlar o processo, recuperar condensáveis e aproveitar energeticamente os gases gerados."
       },
       {
         "title": "Controle térmico em tempo real",
@@ -276,29 +276,26 @@
   "process": {
     "label": "Processo",
     "title": "Precisão térmica e controle de processo em cada ciclo de carbonização.",
-    "lede": "A madeira é carbonizada em uma retorta fechada por meio de um processo térmico controlado. Cada etapa é monitorada em tempo real por quatro sondas conectadas ao Piroliswiss Control, garantindo precisão, eficiência e uniformidade em cada ciclo.",
+    "lede": "A madeira é carbonizada em fornos circulares automatizados por meio de um processo térmico controlado. Cada etapa é monitorada em tempo real por quatro sondas conectadas ao Piroliswiss Control, garantindo precisão, eficiência e uniformidade em cada ciclo.",
     "ui": {
-      "stage": "Interior da retorta / fase {n} de 4",
+      "stage": "Interior do forno / fase {n} de 4",
       "chimney": "Chaminé",
-      "retort": "Retorta de aço",
-      "condenser": "Condensador",
+      "retort": "Forno",
       "acid": "Ácido pirolenhoso",
-      "burner": "Queimador",
       "gasOut": "Saída de gases",
-      "returnGas": "Gás não condensável → queimador",
       "phase": "Fase",
       "outputs": "O que sai do forno",
       "reads": "Leitura no Piroliswiss Control",
-      "door": "Termômetro da porta",
+      "door": "Temperatura do forno",
       "note": "Temperaturas ilustrativas por fase.",
-      "aria": "Retorta na fase de {phase}; sondas a {t} °C",
+      "aria": "Forno na fase de {phase}; sondas a {t} °C",
       "phasesLabel": "Fases da pirólise"
     },
     "outputs": {
       "steam": "Vapor de água",
       "acid": "Ácido pirolenhoso",
-      "gas": "Gás combustível → queimador",
-      "gasres": "Gás residual → queimador",
+      "gas": "Gás não condensável",
+      "gasres": "Gás residual",
       "charcoal": "Carvão vegetal"
     },
     "bracket": "Condensação do ácido pirolenhoso / 200–⁠400 °C",
@@ -318,7 +315,7 @@
       {
         "name": "Carbonização",
         "range": "280–⁠450 °C",
-        "text": "Celulose e lignina se decompõem. O gás que não condensa volta ao queimador e aquece a própria retorta.",
+        "text": "Celulose e lignina se decompõem e liberam vapores e gases. Os vapores se condensam como ácido pirolenhoso.",
         "wood": "Carbonizando"
       },
       {
@@ -332,7 +329,7 @@
   "control": {
     "label": "Controle e rastreabilidade",
     "title": "Monitoramento inteligente em cada ciclo.",
-    "lede": "O Piroliswiss Control é o nosso sistema de supervisão e monitoramento de fornos. Registra em tempo real a temperatura de cada retorta, detecta desvios durante o ciclo e armazena a curva térmica de cada carga para garantir rastreabilidade, controle e consistência operacional.",
+    "lede": "O Piroliswiss Control é o nosso sistema de supervisão e monitoramento de fornos. Registra em tempo real a temperatura de cada forno, detecta desvios durante o ciclo e armazena a curva térmica de cada carga para garantir rastreabilidade, controle e consistência operacional.",
     "slides": [
       {
         "img": "control-all",
@@ -390,13 +387,14 @@
         "img": "05-modelo-operativo/2-procesamiento-madera",
         "alt": "Lenha cortada pronta para a carga",
         "title": "Processamento da madeira",
-        "text": "As toras são cortadas e preparadas no local para carregar as retortas."
+        "text": "As toras são cortadas e preparadas no local para carregar os fornos."
       },
       {
-        "img": "06-retorta-vs-horno/retorta-foto",
-        "alt": "Fornos metálicos de retorta na planta",
+        "img": "10-horno-circular/horno-circular",
+        "alt": "Render de um forno circular com chaminé, tubulação de gases e tanque de ácido pirolenhoso",
         "title": "Carbonização industrial",
-        "text": "Pirólise controlada em retortas metálicas."
+        "text": "Pirólise controlada em fornos circulares automatizados.",
+        "note": "Planejado / Render"
       },
       {
         "img": "05-modelo-operativo/4-separacion-subproductos",
@@ -415,12 +413,12 @@
   "compare": {
     "img": "06-retorta-vs-horno/horno-de-barro",
     "alt": "Forno tradicional de barro em funcionamento",
-    "caption": "O padrão regional: um forno de tijolo, vedado com barro e controlado no olho.",
-    "label": "Retorta vs. forno de tijolo",
+    "caption": "O padrão regional: um forno artesanal, vedado com barro e controlado no olho.",
+    "label": "Forno circular automatizado vs. forno tradicional",
     "title": "Do forno tradicional à carbonização industrial",
     "rowHead": "Critério",
-    "us": "Retorta Piroliswiss",
-    "them": "Forno de tijolo",
+    "us": "Forno circular automatizado",
+    "them": "Forno tradicional",
     "rows": [
       {
         "k": "Temperatura",
@@ -451,7 +449,7 @@
   },
   "ops": {
     "label": "Operações",
-    "title": "Madeira, retortas e carvão.",
+    "title": "Madeira, fornos e carvão.",
     "photos": [
       {
         "img": "07-operaciones/foto-1",
@@ -504,19 +502,19 @@
     ],
     "phases": [
       {
-        "img": "08-escalabilidad/planta-1",
-        "alt": "Render da Planta 1 com fornos de retorta",
+        "img": "10-horno-circular/planta-hornos",
+        "alt": "Render da Planta 1 com fornos circulares em fileira",
         "tag": "Planta 1 / Em desenvolvimento / Render",
         "planned": false,
         "title": "Primeira planta",
         "lines": [
-          "+16 fornos metálicos de retorta para operação contínua",
+          "100 fornos circulares automatizados",
           "+1.800 t/mês de carvão vegetal"
         ]
       },
       {
-        "img": "08-escalabilidad/expansion-modular",
-        "alt": "Render de planta modular com fornos de retorta",
+        "img": "10-horno-circular/hilera-hornos",
+        "alt": "Render de uma fileira de fornos circulares",
         "tag": "Plantas 2–⁠5 / Planejado / Render",
         "planned": true,
         "title": "Expansão modular",

@@ -1,0 +1,261 @@
+/* The modern look of the operations app (ops.piroliswiss.com, 2026-11-29), carried to the website by the owners'
+   decision (2026-11-29: "aplica el look completo"). Source and reasons: piroliswiss-ops/docs/DISENO_APP.md.
+   A layer over tokens.css + site.css: same brand colours, fonts and dark mode; rounded cards, pill buttons, soft
+   shadows, a light grey page with white blocks, sentence-case labels in Geist, a translucent header with a hairline,
+   roomier forms and tables. Removing this file (and its import in Base.astro) brings the previous look back. */
+
+/* ---------- tokens ---------- */
+:root {
+  --red-rgb: 212 0 0; --ink-rgb: 21 24 26; --slate-rgb: 88 97 102; --rule-rgb: 213 217 213; --paper-rgb: 255 255 255;
+  --leaf-rgb: 118 155 23; --forest-rgb: 74 101 13;
+  --app-bg: #F4F5F3;
+  --r-card: 14px; --r-field: 10px; --r-small: 8px;
+  --shadow-1: 0 1px 2px rgb(16 24 20 / .05), 0 1px 3px rgb(16 24 20 / .07);
+  --shadow-2: 0 4px 12px rgb(16 24 20 / .08), 0 2px 4px rgb(16 24 20 / .05);
+  --shadow-3: 0 16px 40px rgb(16 24 20 / .12), 0 4px 10px rgb(16 24 20 / .06);
+  --ring: 0 0 0 3px rgb(var(--red-rgb) / .18);
+  --ease: cubic-bezier(.2, .7, .3, 1);
+  --chrome: rgb(255 255 255 / .74); --separator: rgb(0 0 0 / .085);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --red-rgb: 232 32 26; --ink-rgb: 227 230 227; --slate-rgb: 154 163 166; --rule-rgb: 46 52 55; --paper-rgb: 20 23 24;
+  --forest-rgb: 166 201 74;
+  --app-bg: #101314; --chrome: rgb(28 32 34 / .74); --separator: rgb(255 255 255 / .09);
+  --shadow-1: 0 1px 2px rgb(0 0 0 / .35); --shadow-2: 0 6px 18px rgb(0 0 0 / .45); --shadow-3: 0 18px 44px rgb(0 0 0 / .55);
+} }
+:root[data-theme="dark"] {
+  --red-rgb: 232 32 26; --ink-rgb: 227 230 227; --slate-rgb: 154 163 166; --rule-rgb: 46 52 55; --paper-rgb: 20 23 24;
+  --forest-rgb: 166 201 74;
+  --app-bg: #101314; --chrome: rgb(28 32 34 / .74); --separator: rgb(255 255 255 / .09);
+  --shadow-1: 0 1px 2px rgb(0 0 0 / .35); --shadow-2: 0 6px 18px rgb(0 0 0 / .45); --shadow-3: 0 18px 44px rgb(0 0 0 / .55);
+}
+
+/* ---------- page, type ---------- */
+body { background: var(--app-bg); }
+a, button, summary, label, select { touch-action: manipulation; }
+html { -webkit-tap-highlight-color: transparent; }
+@media (pointer: fine) { html { overscroll-behavior: none; } }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 6px; }
+:focus:not(:focus-visible) { outline: none; }
+/* labels: the text font, small, sentence case, no wide tracking (as iOS); the condensed capitals are gone */
+.label { font-family: var(--sans); font-size: 13px; font-weight: 500; letter-spacing: -.005em; text-transform: none; }
+.sec-head .label, .ps-head .label { font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+.sec-head .label::before, .ps-head .label::before { width: 14px; height: 14px; }
+.h-m { letter-spacing: -.03em; }
+.crumbs { font-family: var(--sans); font-size: 13px; letter-spacing: 0; }
+.tbc { font-family: var(--sans); font-size: 13px; letter-spacing: 0; }
+.legal { font-family: var(--sans); font-size: 13px; }
+.foot h2 { font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); }
+
+/* ---------- header: translucent material with a hairline, like Apple ---------- */
+.top { background: var(--chrome); backdrop-filter: saturate(1.8) blur(20px); -webkit-backdrop-filter: saturate(1.8) blur(20px);
+  border-bottom: 0; box-shadow: inset 0 -1px 0 var(--separator); transition: box-shadow .2s var(--ease); }
+.top.scrolled { box-shadow: inset 0 -1px 0 var(--separator), 0 8px 24px rgb(16 24 20 / .06); }
+/* nav (2026-11-29, owners: "the pill nav is too vibe-coded"; per the design skills): words rest bare, hover darkens
+   and draws a 1px line left to right, the current page carries a still 2px red bar under its word. No pills, no tint. */
+.nav { gap: 28px; }
+.nav a { position: relative; padding: 8px 0; border-radius: 0; opacity: 1; color: rgb(var(--ink-rgb) / .68); text-decoration: none; transition: color .15s var(--ease); }
+.nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 1px; height: 1px; background: currentColor;
+  transform: scaleX(0); transform-origin: right; transition: transform .22s var(--ease); }
+.nav a:hover { color: var(--ink); text-decoration: none; background: none; }
+.nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+.nav a[aria-current] { color: var(--ink); text-decoration: none; background: none; }
+.nav a[aria-current]::after { height: 2px; bottom: 0; background: var(--red); transform: scaleX(1); transition: none; }
+@media (max-width: 1180px) { .nav { gap: 20px; } }
+/* language and menu dropdowns: quiet outline trigger (no shadow), rounded card panel */
+.lang { font-family: var(--sans); font-size: 13px; letter-spacing: 0; }
+.lang summary, .menu summary { border-radius: 999px; border: 1px solid rgb(var(--ink-rgb) / .14); background: transparent; box-shadow: none; padding: 10px 14px; transition: background-color .15s, border-color .15s; }
+.menu summary { font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.menu[open] summary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.lang summary:hover, .lang[open] summary { border-color: rgb(var(--ink-rgb) / .3); background: rgb(var(--ink-rgb) / .04); }
+.lang-panel { border: 1px solid rgb(var(--rule-rgb)); border-radius: var(--r-card); box-shadow: var(--shadow-3); background: var(--card); padding: 6px; }
+.lang-panel a { border-radius: 9px; }
+.lang-panel .code { font-family: var(--sans); font-size: 12px; letter-spacing: 0; }
+.lang-panel [aria-current] { background: rgb(var(--ink-rgb) / .05); color: var(--ink); font-weight: 600; }
+.lang-panel [aria-current] .code { color: var(--red); }
+/* solid: a backdrop-filter inside the header's own blurred material renders as plain see-through glass in Chrome */
+.menu-panel { background: var(--paper); backdrop-filter: none; -webkit-backdrop-filter: none; border: 0; box-shadow: inset 0 -1px 0 var(--separator), 0 18px 40px rgb(16 24 20 / .1); }
+.menu-panel li a { border-bottom-color: var(--separator); }
+.menu-panel a[aria-current] { color: var(--ink); box-shadow: inset 2px 0 0 var(--red); padding-left: 12px; }
+
+/* ---------- primary button (owners 2026-11-29, after trying a gradient: "elegante y profesional"). Apple HIG,
+   buttons.md / color.md: the prominent button puts the brand colour on its background as a flat fill, no gradient,
+   glow or coloured shadow; hover and press are darker tones, press also scales .97. The logo red itself, a step
+   lighter in dark mode. The header's button is the compact size, as in Apple's nav. ---------- */
+:root { --btn: #D40000; --btn-h: #BA0000; --btn-p: #A00000; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --btn: #DE1A14; --btn-h: #EA2C25; --btn-p: #C41510; } }
+:root[data-theme="dark"] { --btn: #DE1A14; --btn-h: #EA2C25; --btn-p: #C41510; }
+.btn, .menu-panel li:last-child a { border-radius: 999px; padding: 14px 24px; color: #fff; border: 0; background: var(--btn);
+  box-shadow: none; text-shadow: none; font-weight: 600; letter-spacing: -.01em;
+  transition: background-color .15s var(--ease), transform .12s var(--ease); }
+@media (hover: hover) and (pointer: fine) { .btn:hover { background: var(--btn-h); box-shadow: none; } }
+.btn:active { background: var(--btn-p); transform: scale(.97); transition-duration: .08s; }
+.top .btn { padding: 10px 18px; font-size: 13px; }
+.btn.ghost, .btn.ghost:hover, .btn.ghost:active { background: transparent; border: 1px solid currentColor; padding: 13px 23px; }
+.btn.ghost:hover { background: rgb(var(--ink-rgb) / .05); }
+.hero .btn.ghost { background: rgb(255 255 255 / .12); border-color: rgb(255 255 255 / .5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.hero .btn.ghost:hover { background: rgb(255 255 255 / .22); }
+.consent .btn.ghost:hover { background: var(--paper-2); }
+.btn[disabled] { transform: none; }
+.link { border-bottom-width: 1.5px; transition: color .15s; }
+
+/* ---------- photos: card radius ---------- */
+.problem figure, .prod figure, .stg figure, .compare figure img, .strip figure, .phase figure, .person figure,
+.sol-photo, .explore figure, .export-photos figure, .ps-fig, .ps-static .ps-img, .home-prod-img, .shots-track { border-radius: var(--r-card); }
+.prod-thumb { border-radius: 12px; }
+.explore-note { border-radius: 999px; padding: 4px 10px; font-family: var(--sans); font-size: 12px; letter-spacing: 0; text-transform: none; }
+
+/* ---------- blocks as white cards on the grey page ---------- */
+.about { border-top: 0; gap: 16px; }
+.about > div { background: var(--card); border-radius: var(--r-card); box-shadow: var(--shadow-1); padding: 22px 24px; }
+.why-grid { border-top: 0; gap: 16px; }
+.why-grid li, .why-grid li + li { background: var(--card); border: 0; border-radius: var(--r-card); box-shadow: var(--shadow-1); padding: 22px 24px; }
+.why-grid li { border-top: 3px solid var(--red) !important; }
+@media (max-width: 1000px) { .why-grid li:nth-child(3) { padding-left: 24px; } }
+@media (max-width: 560px) { .why-grid li + li { padding: 22px 24px; } }
+.explore a { background: var(--card); border-radius: var(--r-card); box-shadow: var(--shadow-1); padding: 10px 10px 18px; transition: box-shadow .18s var(--ease), transform .18s var(--ease); }
+.explore a > :not(figure) { margin-inline: 8px; }
+.explore figure { border-radius: 10px; }
+.home-prod-grid a { background: var(--card); border-radius: var(--r-card); box-shadow: var(--shadow-1); padding: 10px 10px 20px; transition: box-shadow .18s var(--ease), transform .18s var(--ease); }
+.home-prod-grid a > :not(.home-prod-img) { margin-inline: 8px; }
+.home-prod-img { border-radius: 10px; }
+@media (hover: hover) and (pointer: fine) {
+  .explore a:hover, .home-prod-grid a:hover, .people .person:hover { box-shadow: var(--shadow-2); transform: translateY(-2px); }
+}
+.explore a:active, .home-prod-grid a:active { transform: scale(.99); }
+.people { border-top: 0; gap: 16px; }
+.person { background: var(--card); border-radius: var(--r-card); box-shadow: var(--shadow-1); padding: 10px 10px 22px; transition: box-shadow .18s var(--ease), transform .18s var(--ease); }
+.person > :not(figure) { margin-inline: 10px; }
+.person figure { border-radius: 10px; }
+.export-grid { border-top: 0; gap: 16px; padding-top: 0; }
+.export-grid > * { background: var(--card); border-radius: var(--r-card); box-shadow: var(--shadow-1); padding: 22px 24px; border-top: 3px solid var(--red); }
+.control-points li { background: var(--card); border-radius: var(--r-card); box-shadow: var(--shadow-1); padding: 18px 22px; border-top: 0; }
+.control-points li:first-child { border-top: 0; box-shadow: inset 3px 0 0 var(--red), var(--shadow-1); }
+.control-points { gap: 12px; }
+.stages { border-top: 0; }
+.stg { padding-top: 0; }
+.stg + .stg::before { display: none; }
+.prod-index { border-top: 0; gap: 12px; }
+.prod-index a, .prod-index a + a { background: var(--card); border: 0; border-radius: var(--r-card); box-shadow: var(--shadow-1); padding: 14px 18px; }
+@media (max-width: 640px) { .prod-index a + a { border-top: 0; } }
+.ft-index { border-top: 0; gap: 12px; }
+.ft-index a, .ft-index a + a { background: var(--card); border: 0; border-radius: var(--r-card); box-shadow: var(--shadow-1); padding: 18px 22px; }
+@media (max-width: 640px) { .ft-index a + a { border-top: 0; } }
+.apps { border-radius: var(--r-card); box-shadow: var(--shadow-1); }
+.facts { border-top: 0; background: var(--card); border-radius: var(--r-card); box-shadow: var(--shadow-1); padding: 22px 24px; }
+.solutions { border-top-color: var(--separator); }
+.products, .control { background: transparent; }
+section.band + section, .specs + section { background: transparent; }
+
+/* ---------- tables: white rounded box, header as a soft band, roomy rows ---------- */
+/* no overflow: hidden here, it would clip the table's caption (the fichas titles) at the rounded corner; the corner cells
+   carry the radius instead */
+.sheet, .ft-table { border-collapse: separate; border-spacing: 0; background: var(--card); border-radius: var(--r-card); box-shadow: var(--shadow-1); }
+:is(:is(.sheet, .ft-table) > thead, :is(.sheet, .ft-table):not(:has(> thead)) > tbody:first-of-type) > tr:first-child > :first-child { border-top-left-radius: var(--r-card); }
+:is(:is(.sheet, .ft-table) > thead, :is(.sheet, .ft-table):not(:has(> thead)) > tbody:first-of-type) > tr:first-child > :last-child { border-top-right-radius: var(--r-card); }
+:is(.sheet, .ft-table) > tbody:last-of-type > tr:last-child > :first-child { border-bottom-left-radius: var(--r-card); }
+:is(.sheet, .ft-table) > tbody:last-of-type > tr:last-child > :last-child { border-bottom-right-radius: var(--r-card); }
+.sheet th, .sheet td, .ft-table th, .ft-table td { padding: 12px 16px; border-top: 1px solid rgb(var(--rule-rgb) / .6); vertical-align: middle; }
+.sheet tr:first-child > *, .ft-table tbody tr:first-child > * { border-top: 0; }
+.sheet tr:last-child td, .sheet tr:last-child th, .ft-table tbody tr:last-child > * { border-bottom: 0; }
+.sheet th { font-family: var(--sans); font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.ft-table thead th { font-family: var(--sans); font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none; background: var(--paper-2); padding-top: 10px; }
+.phase-timeline th { font-family: var(--sans); font-size: 13px; letter-spacing: 0; }
+.ctable-box { background: var(--card); border-radius: var(--r-card); box-shadow: var(--shadow-1); padding: 6px 8px; }
+.ctable th, .ctable td { padding: 14px 16px; border-bottom-color: rgb(var(--rule-rgb) / .6); vertical-align: middle; }
+.ctable tr > :last-child { padding-right: 16px; }
+.ctable thead th { font-family: var(--sans); font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none; background: var(--paper-2); border-bottom: 0; }
+.ctable thead th:first-child { border-radius: 10px 0 0 10px; }
+.ctable thead th:last-child { border-radius: 0 10px 10px 0; }
+.ctable tbody tr:last-child > * { border-bottom: 0; }
+.feat li { border-top-color: rgb(var(--rule-rgb) / .7); }
+/* the sideways scrollbar of a wide table stays inside its rounded box */
+.ctable-box::-webkit-scrollbar { height: 10px; background: transparent; }
+.ctable-box::-webkit-scrollbar-track { background: transparent; margin: 0 16px; }
+.ctable-box::-webkit-scrollbar-thumb { background: rgb(var(--slate-rgb) / .3); border-radius: 999px; border: 3px solid var(--card); background-clip: padding-box; }
+/* page scrollbars: rounded and quiet (were square, slate turning red) */
+::-webkit-scrollbar-track { background: var(--app-bg); }
+::-webkit-scrollbar-thumb { background: rgb(var(--slate-rgb) / .45); border: 3px solid var(--app-bg); border-radius: 999px; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: rgb(var(--slate-rgb) / .7); }
+
+/* ---------- request form (olive band): filled rounded fields with a ring ---------- */
+.f label { font-family: var(--sans); font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.f input, .f select, .f textarea { background-color: rgb(255 255 255 / .08); border: 1px solid rgb(238 242 236 / .22); border-radius: var(--r-field);
+  padding: 12px 14px; transition: border-color .15s, box-shadow .15s, background-color .15s; }
+.f select { padding-right: 36px; background-position: calc(100% - 20px) 55%, calc(100% - 15px) 55%; }
+.f input:hover, .f select:hover, .f textarea:hover { border-color: rgb(238 242 236 / .4); }
+.f input:focus, .f select:focus, .f textarea:focus { border-color: #fff; background-color: rgb(255 255 255 / .12); box-shadow: 0 0 0 3px rgb(255 255 255 / .16); }
+.req form { gap: 16px 18px; }
+/* Chrome / Edge 135+: the open list is a rounded card (Safari and Firefox keep their own) */
+@supports (appearance: base-select) {
+  .f select, .f select::picker(select) { appearance: base-select; }
+  .f select { display: flex; align-items: center; background-image: none; padding-right: 14px; }
+  .f select::picker-icon { content: ""; width: 7px; height: 7px; margin-left: auto; border-right: 1.75px solid #CFDBC9; border-bottom: 1.75px solid #CFDBC9; transform: translateY(-2px) rotate(45deg); transition: transform .2s var(--ease); }
+  .f select:open::picker-icon { transform: translateY(1px) rotate(225deg); }
+  .f select::picker(select) { border: 1px solid rgb(var(--rule-rgb)); border-radius: var(--r-card); background: var(--card); color: var(--ink); box-shadow: var(--shadow-3); padding: 6px; margin-block: 6px; }
+  .f select option { min-height: 42px; padding: 9px 12px; border-radius: 9px; font-size: 15px; color: var(--ink); }
+  .f select option:hover, .f select option:focus-visible { background: var(--paper-2); outline: none; }
+  .f select option:checked { background: rgb(var(--red-rgb) / .08); color: var(--red); font-weight: 600; }
+  .f select option::checkmark { content: ""; order: 1; margin-left: auto; width: 5px; height: 10px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+  .f select option:not(:checked)::checkmark { visibility: hidden; }
+}
+
+/* ---------- small pieces ---------- */
+.shots-dots button { border-radius: 999px; }
+.ps-progress span { border-radius: 999px; }
+.phase-tag.planned::before { border-radius: 999px; }
+.range-key i { border-radius: 3px; }
+.range-tip { border-radius: 10px; box-shadow: var(--shadow-2); }
+.rt-tabs button { border-radius: 10px 10px 0 0; }
+footer { border-top: 0; box-shadow: inset 0 1px 0 var(--separator); background: var(--card); }
+.legal { border-top-color: var(--separator); }
+/* cookie notice: a floating rounded card instead of a bar */
+.consent { left: 16px; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); border: 1px solid rgb(var(--rule-rgb) / .7); border-radius: 18px;
+  box-shadow: var(--shadow-3); background: var(--chrome); backdrop-filter: saturate(1.8) blur(20px); -webkit-backdrop-filter: saturate(1.8) blur(20px); max-width: 980px; margin-inline: auto; }
+.consent .btn { padding: 11px 20px; }
+.skip { border-radius: 999px; }
+
+/* ---------- motion and accessibility preferences ---------- */
+@media (prefers-reduced-motion: reduce) { .explore a, .home-prod-grid a, .person, .btn { transform: none !important; } }
+@media (prefers-reduced-transparency: reduce) {
+  .top, .menu-panel, .consent { background: var(--paper); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .hero .btn.ghost { backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  :root { --separator: rgb(var(--ink-rgb) / .5); }
+  .about > div, .why-grid li, .explore a, .home-prod-grid a, .person, .export-grid > *, .control-points li, .prod-index a, .ft-index a, .facts, .sheet, .ft-table, .ctable-box { box-shadow: none; outline: 1px solid var(--ink); }
+}
+/* Simplified Chinese keeps a little tracking on labels */
+:lang(zh) .label, :lang(zh) .f label, :lang(zh) .foot h2 { letter-spacing: .02em; }
+/* product features: a white card like the spec table beside it, same row height so the two columns still line up */
+.feat { background: var(--card); border-radius: var(--r-card); box-shadow: var(--shadow-1); border-bottom: 0; overflow: hidden; }
+.feat li { padding: 12px 16px; }
+.feat > li:first-child, .feat.two > li:nth-child(2) { border-top: 0; }
+@media (max-width: 640px) { .feat.two > li:nth-child(2) { border-top: 1px solid rgb(var(--rule-rgb) / .7); } }
+
+/* ---------- editorial pass (2026-11-29, owners: "más profesional, sin vibe coding") ----------
+   Cards only for things you click (products, explore, team) and for tables. Text blocks go back to plain columns
+   under one ink hairline, as in the prototype: rows of identical white cards with red top borders read as a template.
+   Section headings step down so the hero is the only display size; one section rhythm; photos run to the card edge
+   instead of a grey box inside a white box. */
+.about > div, .why-grid li, .why-grid li + li, .export-grid > * {
+  background: none; box-shadow: none; border-radius: 0; border: 0; border-top: 1px solid var(--ink) !important; padding: 20px 0 0; }
+.about, .why-grid, .export-grid { gap: clamp(24px, 3vw, 48px); }
+@media (max-width: 1000px) { .why-grid li:nth-child(3) { padding-left: 0; } }
+@media (max-width: 560px) { .why-grid li + li { padding: 20px 0 0; } }
+.why-grid p, .about p:not(.label) { max-width: 40ch; }
+
+/* linked cards: picture flush with the top of the card, text inset */
+.home-prod-grid a, .explore a, .person { padding: 0 0 22px; overflow: hidden; }
+.home-prod-grid a > :not(.home-prod-img), .explore a > :not(figure), .person > :not(figure) { margin-inline: 22px; }
+.home-prod-img, .explore figure, .person figure { border-radius: 0; }
+.home-prod-grid a > :nth-child(2), .explore a > :nth-child(2), .person > :nth-child(2) { margin-top: 6px; }
+
+/* one display size: the hero; section heads a step below */
+.sec-head .h-l { font-size: clamp(30px, 3.4vw, 52px); line-height: 1.02; }
+.sec-head.wide .h-l { font-size: clamp(34px, 4.4vw, 68px); }
+section { padding-block: clamp(64px, 7.5vw, 120px); }
+/* company data: the table is the card; its wrapper goes back to a hairline column (no box in a box) */
+.facts { background: none; box-shadow: none; border-radius: 0; border-top: 1px solid var(--ink); padding: 20px 0 0; }
+/* process video: rounded like the photos */
+.proc-video video { border-radius: var(--r-card); box-shadow: var(--shadow-1); }

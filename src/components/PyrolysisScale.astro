@@ -1,6 +1,6 @@
 ---
 /**
- * Interactive retort: four pyrolysis phases on a 0–600 °C scale.
+ * Interactive circular kiln: four pyrolysis phases on a 0–600 °C scale.
  * Built from the owner's "Web · sección Proceso" mockup (2026-09-26).
  * Copy comes from content; the per-phase visual values live here.
  * Probe temperatures are illustrative and labelled as such. T1–T3 (inside the
@@ -20,10 +20,10 @@ const KIND_COLOR: Record<Kind, string> = {
   steam: '#D6D8D2', acid: '#E0A23A', gas: '#D40000', gasres: '#D40000', charcoal: '#F2F2EE',
 };
 const V = [
-  { lo: 0, hi: 200, color: '#3A4043', atmos: '#4A5256', woodFill: '#C9A57A', edge: '#8C6A45', t: [150, 150, 150, 118], door: 150, steam: 1, acid: 0, gas: 0, flame: 0.6, level: 0, out: ['steam'] as Kind[] },
-  { lo: 200, hi: 280, color: '#6B4A32', atmos: '#6B4A32', woodFill: '#8A5530', edge: '#5A3518', t: [250, 250, 250, 198], door: 250, steam: 0.35, acid: 1, gas: 0.4, flame: 0.7, level: 8, out: ['acid', 'steam'] as Kind[] },
-  { lo: 280, hi: 450, color: '#A70000', atmos: '#A70000', woodFill: '#3A2418', edge: '#1E120B', t: [380, 380, 380, 331], door: 380, steam: 0, acid: 1, gas: 1, flame: 1, level: 18, out: ['acid', 'gas'] as Kind[] },
-  { lo: 450, hi: 550, color: '#EE7A42', atmos: '#C8551F', woodFill: '#141414', edge: '#000000', t: [500, 500, 500, 441], door: 500, steam: 0, acid: 0.15, gas: 0.5, flame: 0.8, level: 22, out: ['charcoal', 'gasres'] as Kind[] },
+  { lo: 0, hi: 200, color: '#3A4043', atmos: '#4A5256', woodFill: '#C9A57A', edge: '#8C6A45', t: [150, 150, 150, 118], door: 150, steam: 1, acid: 0, gas: 0, level: 0, out: ['steam'] as Kind[] },
+  { lo: 200, hi: 280, color: '#6B4A32', atmos: '#6B4A32', woodFill: '#8A5530', edge: '#5A3518', t: [250, 250, 250, 198], door: 250, steam: 0.35, acid: 1, gas: 0.4, level: 8, out: ['acid', 'steam'] as Kind[] },
+  { lo: 280, hi: 450, color: '#A70000', atmos: '#A70000', woodFill: '#3A2418', edge: '#1E120B', t: [380, 380, 380, 331], door: 380, steam: 0, acid: 1, gas: 1, level: 18, out: ['acid', 'gas'] as Kind[] },
+  { lo: 450, hi: 550, color: '#EE7A42', atmos: '#C8551F', woodFill: '#141414', edge: '#000000', t: [500, 500, 500, 441], door: 500, steam: 0, acid: 0.15, gas: 0.5, level: 22, out: ['charcoal', 'gasres'] as Kind[] },
 ];
 const phases = V.map((v, i) => ({
   ...v,
@@ -51,69 +51,54 @@ const data = JSON.stringify({ phases, ui, start: START });
 
   <div class="rt-drawing">
     <svg viewBox="0 0 1200 520" role="img" aria-label={fill(ui.aria, { phase: s.name.toLowerCase(), t: s.t.join(', ') })} data-k="svg">
+      <defs>
+        <pattern id="rt-brick" width="36" height="20" patternUnits="userSpaceOnUse">
+          <rect width="36" height="20" fill="#A4512F" />
+          <path d="M0,0 H36 M0,10 H36 M9,0 V10 M27,10 V20" stroke="#6E321C" stroke-width="1.2" fill="none" />
+        </pattern>
+      </defs>
       <line x1="20" y1="470" x2="1180" y2="470" stroke="#2A302A" stroke-width="1.5" />
       <g data-k="steam" style={`opacity:${s.steam}`} class="rt-fade">
-        <path d="M432,34 C422,22 442,14 432,2" fill="none" stroke="#D6D8D2" stroke-width="2" stroke-linecap="round" />
-        <path d="M446,36 C456,22 436,14 448,0" fill="none" stroke="#D6D8D2" stroke-width="2" stroke-linecap="round" />
+        <path d="M290,54 C280,42 300,34 290,18" fill="none" stroke="#D6D8D2" stroke-width="2" stroke-linecap="round" />
+        <path d="M306,54 C316,40 296,32 308,14" fill="none" stroke="#D6D8D2" stroke-width="2" stroke-linecap="round" />
       </g>
-      <rect x="430" y="40" width="18" height="112" fill="#B9BCB6" stroke="#6E736D" />
-      <rect x="420" y="34" width="38" height="7" rx="2" fill="#B9BCB6" stroke="#6E736D" />
-      <circle cx="462" cy="124" r="8" fill="none" stroke="#D40000" stroke-width="3" />
-      <text x="472" y="60" class="rt-t">{ui.chimney}</text>
-      <rect x="652" y="92" width="18" height="60" fill="#B9BCB6" stroke="#6E736D" />
-      <rect x="712" y="92" width="18" height="60" fill="#B9BCB6" stroke="#6E736D" />
-      <rect x="644" y="76" width="376" height="18" rx="9" fill="#B9BCB6" stroke="#6E736D" />
-      <rect x="1000" y="90" width="18" height="142" fill="#B9BCB6" stroke="#6E736D" />
-      <path data-k="gas" class="rt-fade" d="M661,150 V85 H1009 V228" fill="none" stroke="#FF3B30" stroke-width="3" stroke-dasharray="8 7" style={`opacity:${s.gas}`} />
-      <rect x="950" y="230" width="120" height="140" rx="8" fill="#9EA29B" stroke="#6E736D" />
-      <polygon points="950,370 1070,370 1010,410" fill="#9EA29B" stroke="#6E736D" />
-      <line x1="962" y1="370" x2="962" y2="470" stroke="#6E736D" stroke-width="4" />
-      <line x1="1058" y1="370" x2="1058" y2="470" stroke="#6E736D" stroke-width="4" />
-      <text x="1080" y="262" class="rt-t">{ui.condenser}</text>
-      <g data-k="drops" class="rt-fade" style={`opacity:${s.acid}`}>
-        <circle cx="1010" cy="420" r="3.5" fill="#E0A23A" />
-        <circle cx="1010" cy="432" r="3" fill="#E0A23A" />
-      </g>
-      <rect x="985" y="440" width="50" height="28" rx="3" fill="#2A302A" stroke="#6E736D" />
-      <rect data-k="level" class="rt-anim" x="988" y={466 - s.level} width="44" height={s.level} fill="#C8861F" />
-      <text data-k="acidLabel" x="1045" y="458" class="rt-t" fill={s.acid > 0.5 ? '#E0A23A' : '#6E736D'}>{ui.acid}</text>
-      <rect x="240" y="150" width="660" height="290" rx="18" fill="#D6D8D2" stroke="#8E938C" stroke-width="1.5" />
-      <text x="240" y="140" class="rt-t">{ui.retort}</text>
-      <rect data-k="flue" class="rt-fade" x="255" y="165" width="630" height="260" rx="14" fill="none" stroke="#E8541E" stroke-width="4" stroke-dasharray="10 8" style={`opacity:${s.flame * 0.9}`} />
-      <rect x="270" y="180" width="600" height="230" rx="10" fill="#1A1D1B" />
-      <rect data-k="atmos" class="rt-anim" x="270" y="180" width="600" height="230" rx="10" fill={s.atmos} opacity="0.7" />
-      <rect x="222" y="160" width="18" height="270" rx="4" fill="#B9BCB6" stroke="#6E736D" />
-      <line x1="290" y1="404" x2="850" y2="404" stroke="#8E938C" stroke-width="3" />
-      <rect x="320" y="250" width="506" height="138" rx="3" fill="none" stroke="#8E938C" stroke-width="2" />
-      <circle cx="360" cy="396" r="8" fill="#6E736D" /><circle cx="470" cy="396" r="8" fill="#6E736D" /><circle cx="680" cy="396" r="8" fill="#6E736D" /><circle cx="790" cy="396" r="8" fill="#6E736D" />
+      <rect x="262" y="72" width="72" height="398" fill="url(#rt-brick)" stroke="#6E321C" />
+      <rect x="254" y="62" width="88" height="14" fill="url(#rt-brick)" stroke="#6E321C" />
+      <rect x="248" y="350" width="100" height="120" fill="url(#rt-brick)" stroke="#6E321C" />
+      <text x="240" y="92" text-anchor="end" class="rt-t">{ui.chimney}</text>
+      <path d="M370,220 Q640,40 910,220 V470 H370 Z" fill="url(#rt-brick)" stroke="#6E321C" stroke-width="1.5" />
+      <path d="M400,234 Q640,84 880,234 V464 H400 Z" fill="#1A1D1B" />
+      <path data-k="atmos" class="rt-anim" d="M400,234 Q640,84 880,234 V464 H400 Z" fill={s.atmos} opacity="0.7" />
+      <text x="640" y="112" text-anchor="middle" class="rt-t">{ui.retort}</text>
+      <rect x="334" y="252" width="38" height="18" fill="#B9BCB6" stroke="#6E736D" />
       <g data-k="wood" class="rt-anim" fill={s.woodFill} stroke={s.edge} stroke-width="1.5">
-        {[262, 292, 322, 352].map((y) => [334, 498, 662].map((x) => <rect x={x} y={y} width="150" height="26" rx="13" />))}
+        {[328, 362, 396, 430].map((y) => [418, 568, 718].map((x) => <rect x={x} y={y} width="144" height="30" rx="15" />))}
       </g>
-      <text data-k="woodLabel" x="573" y="242" text-anchor="middle" class="rt-t" fill="#D6D8D2">{s.wood}</text>
-      <rect x="300" y="440" width="24" height="30" fill="#8E938C" /><rect x="816" y="440" width="24" height="30" fill="#8E938C" />
-      <rect x="200" y="362" width="40" height="18" fill="#B9BCB6" stroke="#6E736D" />
-      <rect x="60" y="350" width="140" height="110" rx="4" fill="#2A302A" stroke="#6E736D" />
-      <rect x="84" y="374" width="92" height="62" rx="2" fill="#141812" />
-      <g data-k="flame" class="rt-fade" style={`opacity:${s.flame}`}>
-        <path d="M98,436 Q104,404 112,418 Q116,396 124,436 Z" fill="#EE7A42" />
-        <path d="M120,436 Q128,398 136,414 Q142,390 150,436 Z" fill="#D40000" />
-        <path d="M144,436 Q150,408 156,420 Q160,404 166,436 Z" fill="#EE7A42" />
+      <text data-k="woodLabel" x="640" y="312" text-anchor="middle" class="rt-t" fill="#D6D8D2">{s.wood}</text>
+      <rect x="998" y="330" width="6" height="140" fill="#6E736D" />
+      <path d="M910,262 H960 L1000,330 H1085 V378" fill="none" stroke="#6E736D" stroke-width="20" stroke-linejoin="round" />
+      <path d="M910,262 H960 L1000,330 H1085 V378" fill="none" stroke="#B9BCB6" stroke-width="17" stroke-linejoin="round" />
+      <path data-k="gas" class="rt-fade" d="M910,262 H960 L1000,330 H1085 V374" fill="none" stroke="#FF3B30" stroke-width="3" stroke-dasharray="8 7" style={`opacity:${s.gas}`} />
+      <rect x="904" y="246" width="10" height="32" rx="2" fill="#9EA29B" stroke="#6E736D" />
+      <rect x="1020" y="376" width="130" height="90" rx="5" fill="#F2F2EE" stroke="#6E736D" stroke-width="2" />
+      <rect data-k="level" class="rt-anim" x="1022" y={464 - s.level * 3} width="126" height={s.level * 3} fill="#C8861F" />
+      <g data-k="drops" class="rt-fade" style={`opacity:${s.acid}`}>
+        <circle cx="1085" cy="384" r="3.5" fill="#C8861F" />
+        <circle cx="1085" cy="394" r="3" fill="#C8861F" />
       </g>
-      <text x="130" y="490" text-anchor="middle" class="rt-t">{ui.burner}</text>
-      <path d="M950,340 H922 V455 H202" fill="none" stroke="#B9BCB6" stroke-width="12" />
-      <path data-k="return" class="rt-fade" d="M950,340 H922 V455 H202" fill="none" stroke="#FF3B30" stroke-width="3" stroke-dasharray="8 7" style={`opacity:${s.gas}`} />
-      <text data-k="returnLabel" x="560" y="494" text-anchor="middle" class="rt-t" fill={s.gas > 0.3 ? '#FF6A5E' : '#4E554E'}>{ui.returnGas}</text>
-      {[330, 560, 780].map((x, k) => (
+      <path d="M1052,376 V466 M1085,400 V466 M1118,376 V466 M1020,406 H1150 M1020,436 H1150" fill="none" stroke="#8E938C" stroke-width="2" />
+      <text data-k="acidLabel" x="1085" y="494" text-anchor="middle" class="rt-t" fill={s.acid > 0.5 ? '#E0A23A' : '#6E736D'}>{ui.acid}</text>
+      {[470, 605, 740].map((x, k) => (
         <Fragment>
-          <circle cx={x} cy="202" r="11" fill="#D40000" />
-          <text x={x} y="206" text-anchor="middle" class="rt-probe">T{k + 1}</text>
-          <text data-k={`t${k + 1}`} x={x + 18} y="207" class="rt-v">{s.t[k]} °C</text>
+          <circle cx={x} cy="256" r="11" fill="#D40000" />
+          <text x={x} y="260" text-anchor="middle" class="rt-probe">T{k + 1}</text>
+          <text data-k={`t${k + 1}`} x={x + 18} y="261" class="rt-v">{s.t[k]} °C</text>
         </Fragment>
       ))}
-      <circle cx="860" cy="85" r="11" fill="#D40000" />
-      <text x="860" y="89" text-anchor="middle" class="rt-probe">T4</text>
-      <text data-k="t4" x="860" y="60" text-anchor="middle" class="rt-v">{s.t[3]} °C</text>
-      <text x="860" y="40" text-anchor="middle" class="rt-t">{ui.gasOut}</text>
+      <circle cx="960" cy="262" r="11" fill="#D40000" />
+      <text x="960" y="266" text-anchor="middle" class="rt-probe">T4</text>
+      <text data-k="t4" x="980" y="258" class="rt-v">{s.t[3]} °C</text>
+      <text x="980" y="234" class="rt-t">{ui.gasOut}</text>
     </svg>
   </div>
 
@@ -189,7 +174,7 @@ const data = JSON.stringify({ phases, ui, start: START });
   type Out = { label: string; color: string };
   type Phase = {
     name: string; range: string; text: string; wood: string; woodFill: string; color: string; atmos: string; edge: string;
-    t: number[]; door: number; steam: number; acid: number; gas: number; flame: number; level: number; outputs: Out[];
+    t: number[]; door: number; steam: number; acid: number; gas: number; level: number; outputs: Out[];
   };
   type Data = { phases: Phase[]; ui: Record<string, string>; start: number };
 
@@ -210,14 +195,10 @@ const data = JSON.stringify({ phases, ui, start: START });
       $('svg').setAttribute('aria-label', fill(ui.aria!, nb));
       ($('steam') as SVGElement).style.opacity = String(p.steam);
       ($('gas') as SVGElement).style.opacity = String(p.gas);
-      ($('return') as SVGElement).style.opacity = String(p.gas);
       ($('drops') as SVGElement).style.opacity = String(p.acid);
-      ($('flue') as SVGElement).style.opacity = String(p.flame * 0.9);
-      ($('flame') as SVGElement).style.opacity = String(p.flame);
-      $('level').setAttribute('y', String(466 - p.level));
-      $('level').setAttribute('height', String(p.level));
+      $('level').setAttribute('y', String(464 - p.level * 3));
+      $('level').setAttribute('height', String(p.level * 3));
       $('acidLabel').setAttribute('fill', p.acid > 0.5 ? '#E0A23A' : '#6E736D');
-      $('returnLabel').setAttribute('fill', p.gas > 0.3 ? '#FF6A5E' : '#4E554E');
       $('atmos').setAttribute('fill', p.atmos);
       $('wood').setAttribute('fill', p.woodFill);
       $('wood').setAttribute('stroke', p.edge);
