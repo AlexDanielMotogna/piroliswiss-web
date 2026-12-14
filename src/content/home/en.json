@@ -37,7 +37,7 @@
     "items": [
       {
         "title": "Industrial carbonisation technology",
-        "text": "Automated circular kilns designed to control the process, recover condensables and use the gases produced as an energy source."
+        "text": "Automated circular kilns designed to control the process and recover condensables as pyroligneous acid."
       },
       {
         "title": "Real-time thermal control",
@@ -427,7 +427,7 @@
       },
       {
         "k": "Smoke",
-        "us": "Condensables are recovered and combustible gases are reused through the system's self-combustion.",
+        "us": "Condensables are recovered and turned into pyroligneous acid.",
         "them": "Released to the air"
       },
       {

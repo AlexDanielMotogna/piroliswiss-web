@@ -37,7 +37,7 @@
     "items": [
       {
         "title": "Tecnologia de carbonização industrial",
-        "text": "Fornos circulares automatizados projetados para controlar o processo, recuperar condensáveis e aproveitar energeticamente os gases gerados."
+        "text": "Fornos circulares automatizados projetados para controlar o processo e recuperar os condensáveis como ácido pirolenhoso."
       },
       {
         "title": "Controle térmico em tempo real",
@@ -427,7 +427,7 @@
       },
       {
         "k": "Fumaça",
-        "us": "Os condensáveis são recuperados e os gases combustíveis são reaproveitados por autocombustão do sistema.",
+        "us": "Os condensáveis são recuperados e transformados em ácido pirolenhoso.",
         "them": "Liberada no ar"
       },
       {

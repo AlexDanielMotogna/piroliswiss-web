@@ -37,7 +37,7 @@
     "items": [
       {
         "title": "Tecnología de carbonización industrial",
-        "text": "Hornos circulares automatizados diseñados para controlar el proceso, recuperar condensables y aprovechar energéticamente los gases generados."
+        "text": "Hornos circulares automatizados diseñados para controlar el proceso y recuperar los condensables como ácido piroleñoso."
       },
       {
         "title": "Control térmico en tiempo real",
@@ -427,7 +427,7 @@
       },
       {
         "k": "Humo",
-        "us": "Los condensables se recuperan y los gases combustibles se reutilizan mediante autocombustión del sistema.",
+        "us": "Los condensables se recuperan y se convierten en ácido piroleñoso.",
         "them": "Se libera al aire"
       },
       {
