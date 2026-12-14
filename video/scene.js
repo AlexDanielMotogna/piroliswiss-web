@@ -549,14 +549,14 @@ const SCENES = [
   { a: 6, b: 18.4, n: '01', title: 'Verificación técnica y legal del área', text: 'Antes de intervenir revisamos la documentación legal, el análisis satelital y el censo forestal en campo.' },
   { a: 18.4, b: 30.4, n: '02', title: 'Recolección y clasificación de la biomasa', text: 'Recogemos residuos forestales de origen legal y los clasificamos antes de procesarlos.' },
   { a: 30.4, b: 40.8, n: '03', title: 'Procesamiento de la madera', text: 'Los troncos se cortan y preparan en el sitio para cargar los hornos.' },
-  { a: 40.8, b: 55, n: '04', title: 'Hornos circulares automatizados', text: 'Hornos circulares automatizados diseñados para controlar el proceso, recuperar condensables y aprovechar energéticamente los gases generados.' },
+  { a: 40.8, b: 55, n: '04', title: 'Hornos circulares automatizados', text: 'Hornos circulares automatizados diseñados para controlar el proceso y recuperar los condensables como ácido piroleñoso.' },
   { a: 55, b: 74.6, n: '05', title: 'Carbonización controlada', text: 'La madera se carboniza en el horno cerrado. Cada etapa se monitorea en tiempo real con cuatro sondas conectadas a Piroliswiss Control.' },
   { a: 74.6, b: 84.6, n: '06', title: 'Separación de subproductos', text: 'El ácido piroleñoso se destina a decantación y maduración, los finos de carbón al proceso de briquetado y el carbón vegetal a almacenamiento protegido de humedad.' },
   { a: 84.6, b: 96.4, n: '07', title: 'Empaque, logística y exportación', text: 'Integramos empaque, almacenamiento y logística de despacho para llevar el producto final desde planta hasta clientes industriales y mercados internacionales.' },
 ];
 const EXTRA = {
   '01': [[8.5, 'Documentación legal'], [10.5, 'Análisis satelital'], [12.5, 'Censo forestal en campo']],
-  '04': [[49.6, 'Cuatro sondas por horno, conectadas a Piroliswiss Control'], [52, '100 hornos por planta, proyectado. Planta 1 en desarrollo']],
+  '04': [[49.6, 'Cuatro sondas por horno, conectadas a Piroliswiss Control'], [52, '+90 hornos por planta, proyectado. Planta 1 en desarrollo']],
   '07': [[87, 'A granel, big-bags de 400 kg y bolsas de 5, 10 y 30 kg']],
 };
 const PHASES = [
