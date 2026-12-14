@@ -36,7 +36,7 @@ Corporate B2B site for Piroliswiss S.R.L. (Santa Cruz de la Sierra, Bolivia): pr
 - Renders must carry the tag "Planned · Rendering", shown under the image.
 - Product copy (description + key characteristics) comes from the client deck and is already in the prototype. Do not add new claims. The wood vinegar claims (insect repellent, fungi control) are pending legal review for the target market.
 - Specs are typical values from the owners' previous production, not a lab report: always label them "Typical specification".
-- Capacity is always shown as "+1,800 t / month" per plant (never t/day) and always marked projected. Plant 1 is in development, not in production.
+- Capacity is always shown as "+2,000 t / month" per plant (owner 2026-12-14; was +1,800), with "+90 automated circular kilns" per plant (never t/day) and always marked projected. Plant 1 is in development, not in production.
 - Feedstock: say "collection of wood and forest residue from authorised areas / authorised land-use change". Do not lead with "clearing / desmonte", but never claim the biomass comes from anywhere else.
 
 ## Workflow

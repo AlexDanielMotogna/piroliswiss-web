@@ -11,11 +11,11 @@
     "secondary": "Ver o processo"
   },
   "plant": {
-    "figure": "1.800",
+    "figure": "2.000",
     "unit": "t / mês",
     "figureLabel": "Capacidade de produção por planta",
     "facts": [
-      "100 fornos circulares automatizados por planta",
+      "+90 fornos circulares automatizados por planta",
       "Madeiras duras selecionadas de alta densidade",
       "Carbonização industrial controlada",
       "80–⁠85% de carbono fixo"
@@ -155,7 +155,7 @@
           },
           {
             "k": "Capacidade de produção por planta",
-            "v": "+1.800 t / mês"
+            "v": "+2.000 t / mês"
           }
         ],
         "appLabel": "Gastronomia & churrasco premium / Indústria siderúrgica",
@@ -486,8 +486,8 @@
     "rows": [
       {
         "k": "Carvão vegetal premium",
-        "plant": "+1.800",
-        "five": "+9.000"
+        "plant": "+2.000",
+        "five": "+10.000"
       },
       {
         "k": "Ácido pirolenhoso",
@@ -508,8 +508,8 @@
         "planned": false,
         "title": "Primeira planta",
         "lines": [
-          "100 fornos circulares automatizados",
-          "+1.800 t/mês de carvão vegetal"
+          "+90 fornos circulares automatizados",
+          "+2.000 t/mês de carvão vegetal"
         ]
       },
       {

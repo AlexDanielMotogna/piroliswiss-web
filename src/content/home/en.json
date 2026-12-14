@@ -11,11 +11,11 @@
     "secondary": "See the process"
   },
   "plant": {
-    "figure": "1,800",
+    "figure": "2,000",
     "unit": "t / month",
     "figureLabel": "Production capacity per plant",
     "facts": [
-      "100 automated circular kilns per plant",
+      "+90 automated circular kilns per plant",
       "Selected high-density hardwoods",
       "Controlled industrial carbonization",
       "80–⁠85 % fixed carbon"
@@ -155,7 +155,7 @@
           },
           {
             "k": "Production capacity per plant",
-            "v": "+1,800 t / month"
+            "v": "+2,000 t / month"
           }
         ],
         "appLabel": "Gastronomy & premium BBQ / Steel industry",
@@ -486,8 +486,8 @@
     "rows": [
       {
         "k": "Premium charcoal",
-        "plant": "+1,800",
-        "five": "+9,000"
+        "plant": "+2,000",
+        "five": "+10,000"
       },
       {
         "k": "Pyroligneous acid",
@@ -508,8 +508,8 @@
         "planned": false,
         "title": "First plant",
         "lines": [
-          "100 automated circular kilns",
-          "+1,800 t/month of charcoal"
+          "+90 automated circular kilns",
+          "+2,000 t/month of charcoal"
         ]
       },
       {
