@@ -21,6 +21,31 @@
       "80–⁠85% de carbono fixo"
     ]
   },
+  "about": {
+    "img": "hand",
+    "alt": "Pedaço de carvão de madeira dura na mão, sobre a pilha de carvão recém-descarregado",
+    "lede": "Produzimos e exportamos carvão vegetal e subprodutos de alto valor, com tecnologia industrial e biomassa florestal de origem legal.",
+    "points": [
+      "Alto rendimento",
+      "Qualidade uniforme",
+      "Aproveitamento responsável",
+      "Para mercados exigentes"
+    ],
+    "items": [
+      {
+        "label": "Produção industrial",
+        "text": "Integramos tecnologia de carbonização em fornos circulares automatizados e processos controlados."
+      },
+      {
+        "label": "Suprimento responsável",
+        "text": "Trabalhamos com biomassa florestal de origem legal e procedência autorizada, recuperando recursos que de outra forma seriam queimados."
+      },
+      {
+        "label": "Sede",
+        "text": "San José de Chiquitos, Santa Cruz, Bolívia."
+      }
+    ]
+  },
   "video": {
     "label": "Vídeo do processo",
     "title": "O processo completo, da verificação da área ao despacho.",

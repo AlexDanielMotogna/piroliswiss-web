@@ -97,6 +97,15 @@ const home = defineCollection({
           facts: z.array(text).min(2).max(5),
         })
         .strict(),
+      about: z
+        .object({
+          img: imgKey,
+          alt: text,
+          lede: text,
+          points: z.array(text).length(4),
+          items: z.array(z.object({ label: text, text: text }).strict()).length(3),
+        })
+        .strict(),
       problems: z
         .object({
           label: text,

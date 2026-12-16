@@ -1,0 +1,51 @@
+---
+import Photo from './Photo.astro';
+import type { Home, Company } from '../lib/types';
+
+interface Props {
+  about: Home['about'];
+  /** Label and title are shared with the company page. */
+  intro: Company['intro'];
+}
+const { about, intro } = Astro.props;
+
+// Line icons drawn for this block (owners 2026-12-16), no icon pack. Order follows the JSON (same in every locale).
+const P = {
+  flame: '<path d="M12 21c-3.9 0-6.5-2.6-6.5-6.1 0-3.4 2.4-5.4 3.6-8.4.4 1.8 1.4 3 2.6 3.6C11.6 7.2 13 4.4 15.6 3c-.3 2.9.6 4.7 1.7 6.4 1 1.5 1.7 3 1.7 5.1 0 3.8-2.8 6.5-7 6.5Z"/><path d="M12 21c-1.6 0-2.8-1.2-2.8-2.8 0-1.8 1.4-2.7 2.1-4.2.5 1 1 1.5 1.6 1.8.3-.8.8-1.4 1.4-1.8.4 1 .9 1.9.9 3 0 2.3-1.4 4-3.2 4Z"/>',
+  shield: '<path d="M12 3 5 5.8v5.6c0 4.4 3 8 7 9.6 4-1.6 7-5.2 7-9.6V5.8L12 3Z"/><path d="m8.8 12.2 2.2 2.2 4.4-4.6"/>',
+  cycle: '<path d="M19.4 9.5A7.5 7.5 0 0 0 6 6.3L4.5 8"/><path d="M4.5 4v4h4"/><path d="M4.6 14.5A7.5 7.5 0 0 0 18 17.7l1.5-1.7"/><path d="M19.5 20v-4h-4"/>',
+  globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.3 3.4 5.2 3.4 8.5S14.3 18.2 12 20.5M12 3.5C9.7 5.8 8.6 8.7 8.6 12s1.1 6.2 3.4 8.5"/>',
+  factory: '<path d="M3.5 20.5V10l5 3V10l5 3V10l5 3V4.5h2v16Z"/><path d="M3.5 20.5h17M7 17h1.5M11 17h1.5M15 17h1.5"/>',
+  leaf: '<path d="M5 19c0-8 5-13.5 14.5-14-.3 9.6-5.8 14.5-13.2 14.5"/><path d="M5 19c2.5-4 5.5-6.8 9-8.7"/>',
+  pin: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/>',
+};
+const pointIcons = [P.flame, P.shield, P.cycle, P.globe];
+const itemIcons = [P.factory, P.leaf, P.pin];
+const svg = (d: string) =>
+  `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+---
+<section id="about" class="home-about">
+  <div class="wrap">
+    <div class="ha-top">
+      <div class="ha-text">
+        <p class="label ha-label">{intro.label}</p>
+        <h2 class="h-l">{intro.title}</h2>
+        <p class="lede muted">{about.lede}</p>
+        <ul class="ha-points">
+          {about.points.map((p, i) => <li><span class="ha-ico" set:html={svg(pointIcons[i])} /><span>{p}</span></li>)}
+        </ul>
+      </div>
+      <figure class="ha-photo">
+        <Photo src={about.img} alt={about.alt} sizes="(max-width: 900px) 100vw, 50vw" />
+      </figure>
+    </div>
+    <div class="ha-items">
+      {about.items.map((a, i) => (
+        <div>
+          <span class="ha-ico sq" set:html={svg(itemIcons[i])} />
+          <div><h3>{a.label}</h3><p>{a.text}</p></div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

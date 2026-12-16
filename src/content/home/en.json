@@ -21,6 +21,31 @@
       "80–⁠85 % fixed carbon"
     ]
   },
+  "about": {
+    "img": "hand",
+    "alt": "A piece of hardwood charcoal held in a hand, over the pile of freshly unloaded charcoal",
+    "lede": "We produce and export charcoal and high-value by-products, with industrial technology and forest biomass of legal origin.",
+    "points": [
+      "High yield",
+      "Uniform quality",
+      "Responsible use of resources",
+      "For demanding markets"
+    ],
+    "items": [
+      {
+        "label": "Industrial production",
+        "text": "We combine carbonisation technology in automated circular kilns with controlled processes."
+      },
+      {
+        "label": "Responsible sourcing",
+        "text": "We work with forest biomass of legal origin and authorised provenance, recovering resources that would otherwise be burned."
+      },
+      {
+        "label": "Based in",
+        "text": "San José de Chiquitos, Santa Cruz, Bolivia."
+      }
+    ]
+  },
   "video": {
     "label": "Process video",
     "title": "The full process, from area verification to dispatch.",

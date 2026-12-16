@@ -10,7 +10,7 @@ import Hero from './Hero.astro';
 import SpecStrip from './SpecStrip.astro';
 import SectionHead from './SectionHead.astro';
 import Photo from './Photo.astro';
-import AboutSection from './AboutSection.astro';
+import HomeAbout from './HomeAbout.astro';
 import ProblemSolution from './ProblemSolution.astro';
 import RequestForm from './RequestForm.astro';
 import { resolveHref, type Locale } from '../i18n/locales';
@@ -43,7 +43,7 @@ const explore: { href: string; img: string; alt: string; label: string; title: s
   <Hero hero={t.hero} cta={ui.requestCta} locale={locale} />
   <SpecStrip plant={t.plant} />
 
-  <AboutSection intro={co.intro} />
+  <HomeAbout about={t.about} intro={co.intro} />
 
   <ProblemSolution problems={t.problems} />
 

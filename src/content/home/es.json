@@ -21,6 +21,31 @@
       "80–⁠85 % de carbono fijo"
     ]
   },
+  "about": {
+    "img": "hand",
+    "alt": "Trozo de carbón de maderas duras en la mano, sobre la pila de carbón recién descargado",
+    "lede": "Producimos y exportamos carbón vegetal y subproductos de alto valor, con tecnología industrial y biomasa forestal de origen legal.",
+    "points": [
+      "Alto rendimiento",
+      "Calidad uniforme",
+      "Aprovechamiento responsable",
+      "Para mercados exigentes"
+    ],
+    "items": [
+      {
+        "label": "Producción industrial",
+        "text": "Integramos tecnología de carbonización en hornos circulares automatizados y procesos controlados."
+      },
+      {
+        "label": "Abastecimiento responsable",
+        "text": "Trabajamos con biomasa forestal de origen legal y procedencia autorizada, recuperando recursos que de otro modo serían quemados."
+      },
+      {
+        "label": "Sede",
+        "text": "San José de Chiquitos, Santa Cruz, Bolivia."
+      }
+    ]
+  },
   "video": {
     "label": "Video del proceso",
     "title": "El proceso completo, de la verificación del área al despacho.",
