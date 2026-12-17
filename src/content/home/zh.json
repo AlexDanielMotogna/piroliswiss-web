@@ -160,11 +160,11 @@
           },
           {
             "k": "水分",
-            "v": "< 5%"
+            "v": "< 6%"
           },
           {
             "k": "细粉（< 10 mm）",
-            "v": "< 4%"
+            "v": "< 8%"
           },
           {
             "k": "主要粒度",
@@ -216,7 +216,7 @@
         "spec": [
           {
             "k": "pH 值",
-            "v": "2.5–⁠3.2"
+            "v": "2.85"
           },
           {
             "k": "总酸度",
@@ -401,6 +401,8 @@
     "label": "运营模式",
     "title": "从生物质到成品，共五个步骤。",
     "lede": "五个阶段，将精选原料转化为有身份、可追溯、有意义的产品。",
+    "cardImg": "10-horno-circular/hornos-ladrillo",
+    "cardAlt": "砖砌圆形炭化炉及烟囱成排排列的效果图",
     "steps": [
       {
         "img": "05-modelo-operativo/1-recoleccion-clasificacion-biomasa",
@@ -415,8 +417,8 @@
         "text": "原木在现场切割和整备，用于装入炭化炉。"
       },
       {
-        "img": "10-horno-circular/horno-circular",
-        "alt": "圆形炭化炉效果图，含烟囱、气体管道和木醋液储罐",
+        "img": "10-horno-circular/planta-hornos",
+        "alt": "第 1 座工厂效果图，圆形炭化炉成排布置",
         "title": "工业炭化",
         "text": "在自动化圆形炭化炉中进行受控热解。",
         "note": "规划中 / 效果图"
@@ -436,9 +438,9 @@
     ]
   },
   "compare": {
-    "img": "06-retorta-vs-horno/horno-de-barro",
-    "alt": "正在运行的传统泥窑",
-    "caption": "当地的通行做法：用泥封口、凭肉眼判断的手工窑。",
+    "img": "10-horno-circular/planta-hornos",
+    "alt": "第 1 座工厂效果图，圆形炭化炉成排布置",
+    "caption": "第 1 座工厂 / 开发中 / 效果图",
     "label": "自动化圆形炭化炉 vs. 传统炭窑",
     "title": "从传统炭窑到工业化炭化",
     "rowHead": "对比项",

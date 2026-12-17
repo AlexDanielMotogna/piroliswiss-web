@@ -195,10 +195,10 @@ const trailer = group(tractor, -4.3, 0, 0);
   mesh(new THREE.BoxGeometry(.08, .5, 2.1), M(0x6b6f72, { metalness: .4 }), 1.9, 1.35, 0, trailer);
   mesh(new THREE.BoxGeometry(.08, .5, 2.1), M(0x6b6f72, { metalness: .4 }), -1.9, 1.35, 0, trailer);
 }
-const TR_PATH = new THREE.CatmullRomCurve3([V(-48, 0, -4), V(-44, 0, -4), V(-40, 0, -1), V(-38.5, 0, 2.5)]);
+const TR_PATH = new THREE.CatmullRomCurve3([V(-48, 0, -4), V(-44.5, 0, -3.6), V(-41.5, 0, -2.4), V(-38.8, 0, -1.6)]); // ends beside the pile, not over it
 function tractorPose(t) {
   if (t < 26) return { x: lerp(-80, -48, ease(prog(t, 18.6, 26)) * .85 + prog(t, 18.6, 26) * .15), z: -4, yaw: 0 };
-  const u = ease(prog(t, 26, 29.6)), p = TR_PATH.getPointAt(u), tg = TR_PATH.getTangentAt(u);
+  const u = ease(prog(t, 26, 28.3)), p = TR_PATH.getPointAt(u), tg = TR_PATH.getTangentAt(u);
   return { x: p.x, z: p.z, yaw: Math.atan2(-tg.z, tg.x) };
 }
 const collect = [];
@@ -210,9 +210,10 @@ const collect = [];
     const ground = { p: V(x, .18, z), q: new THREE.Quaternion().setFromEuler(new THREE.Euler(0, r() * Math.PI, 0)) };
     const layer = Math.floor(slot / 7), k = slot % 7; slot++;
     const local = V(0, 1.2 + layer * .28, -.84 + k * .28 + (layer ? .14 : 0));
-    collect.push({ lg, ground, local, x });
+    collect.push({ lg, ground, local, x, j: collect.length });
   }
 }
+const UNLOAD0 = 28.4, UNLOAD_STEP = .075, UNLOAD_DUR = .6;
 const piles = group(scene, -36, 0, 5.5);
 const pileLogs = [];
 {
@@ -312,7 +313,7 @@ function makeKiln(hero) {
   mesh(new THREE.BoxGeometry(1.4, 1.75, 1.4), new THREE.MeshStandardMaterial({ color: 0xf3f2ee, transparent: true, opacity: .42, roughness: .3, depthWrite: false }), 0, 1.04, 0, tank).castShadow = false;
   const liquid = mesh(new THREE.BoxGeometry(1.3, 1, 1.3).translate(0, .5, 0), M(0x8a4b12, { roughness: .2, transparent: true, opacity: .92 }), 0, .2, 0, tank);
   for (const [lx, lz] of [[-.7, -.7], [.7, -.7], [-.7, .7], [.7, .7]]) mesh(new THREE.BoxGeometry(.06, 1.8, .06), M(0x9aa0a6, { metalness: .6 }), lx, 1.04, lz, tank);
-  // upright logs inside, loaded from the back to the front
+  // upright logs inside, already in place when the kiln is shown closed (loading is not shown, owners 2026-12-18)
   const slots = [], rr = rng(91), sp = .3;
   for (let row = 0, b = -2.42; b <= 2.42; b += sp * .87, row++) for (let a = -2.42; a <= 2.42; a += sp) {
     const bx = a + (row % 2 ? sp / 2 : 0);
@@ -368,7 +369,7 @@ const coalHeap = group(scene, HERO.x + 1.5, 0, 10.2);
   ch.castShadow = ch.receiveShadow = true; coalHeap.add(ch);
 }
 
-// front loader with a log grab: carries a bundle of upright logs into the kiln
+// front loader with a log grab: only shown taking the charcoal out to the patio (loading is not shown)
 function makeLoader() {
   const T = group(scene);
   const y = M(0xf0b323, { roughness: .55 }), d = M(0x2a2c2e), tyre = M(0x1d1d1f, { roughness: 1 });
@@ -485,6 +486,7 @@ const truck = group(scene);
   for (let i = 0; i < 512; i += 8) { x.fillStyle = i % 16 ? 'rgba(0,0,0,.18)' : 'rgba(255,255,255,.06)'; x.fillRect(i, 0, 4, 64); }
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
   mesh(new THREE.BoxGeometry(12.2, 2.6, 2.44), new THREE.MeshStandardMaterial({ map: tex, roughness: .7, metalness: .2 }), 0, 2.5, 0, truck);
+  mesh(new THREE.BoxGeometry(.04, 2.3, 2.14), M(0x121314, { roughness: 1 }), -6.1, 2.45, 0, truck); // open rear door
 }
 const tele = makeTelehandler();
 const carried = (() => { const g = bigbags[5].clone(); scene.add(g); return g; })();
@@ -649,15 +651,28 @@ function renderAt(t) {
     const pass = 18.6 + (7.4) * clamp(invTractorX(c.x - 1.0));
     const k = ease(prog(t, pass, pass + .9));
     const slotW = c.local.clone().applyMatrix4(trailer.matrixWorld);
-    if (t > 28.4) { // unloaded onto the stack
-      c.lg.visible = false; return;
-    }
+    // unloading: each log arcs from the trailer onto its place in the pile (no log passes through the tractor)
+    const u0 = UNLOAD0 + c.j * UNLOAD_STEP, ku = ease(prog(t, u0, u0 + UNLOAD_DUR));
+    if (ku >= 1) { c.lg.visible = false; return; }
     c.lg.visible = true;
+    if (ku > 0) {
+      const pl = pileLogs[16 + c.j]; pl.updateMatrixWorld(true);
+      const dst = new THREE.Vector3().setFromMatrixPosition(pl.matrixWorld), dq = new THREE.Quaternion().setFromRotationMatrix(pl.matrixWorld);
+      c.lg.position.copy(slotW).lerp(dst, ku); c.lg.position.y += Math.sin(ku * Math.PI) * 2.4;
+      c.lg.quaternion.copy(tq).slerp(dq, ku); return;
+    }
     c.lg.position.copy(c.ground.p).lerp(slotW, k); c.lg.position.y += Math.sin(k * Math.PI) * 2.2;
     slotQ.copy(tq);
     c.lg.quaternion.copy(c.ground.q).slerp(slotQ, k);
   });
-  pileLogs.forEach((lg, i) => { const k = easeOut(prog(t, 28.2 + i * .045, 28.7 + i * .045)); lg.visible = i < 16 || k > 0; lg.scale.setScalar(i < 16 ? 1 : Math.max(k, .001)); });
+  pileLogs.forEach((lg, i) => {
+    lg.scale.setScalar(1);
+    const j = i - 16;
+    if (j < 0) { lg.visible = true; return; }
+    if (j < collect.length) { lg.visible = t >= UNLOAD0 + j * UNLOAD_STEP + UNLOAD_DUR; return; } // placed by the flying log
+    const k = easeOut(prog(t, 29.4 + (j - collect.length) * .08, 29.9 + (j - collect.length) * .08)); // a few more settle on top
+    lg.visible = k > 0; lg.scale.setScalar(Math.max(k, .001));
+  });
 
   // scene 3: saw
   blade.rotation.x = t * 30;
@@ -694,13 +709,8 @@ function renderAt(t) {
   const rowK = i => easeOut(prog(t, 51.6 + i * .35, 52.6 + i * .35));
   others.forEach((o, i) => { const k = rowK(i); o.R.scale.setScalar(Math.max(k, .001)); o.R.visible = k > 0; });
   collector.scale.x = Math.max(rowK(3), .001); collector.position.x = HERO.x + (ROW[3] - HERO.x + 1) * collector.scale.x / 2; collector.visible = rowK(0) > 0;
-  // loading: two trips with the log grab, then the mouth is walled up
-  const TRIPS = [[49.8, 53.4], [53.4, 57.0]];
-  let lp = { p: LD.stack.clone(), yaw: Math.PI, carry: false }, fill = 0;
-  TRIPS.forEach(([a, b], i) => {
-    if (t >= a && t < b) lp = loaderTrip(prog(t, a, b), LD.stack, LD.mouth, Math.PI, Math.PI / 2);
-    fill += .5 * ease(prog(t, lerp(a, b, .45), lerp(a, b, .58)));
-  });
+  // loading is not shown: the mouth is simply walled up
+  let lp = { p: LD.stack.clone(), yaw: Math.PI, carry: false }, fill = t >= 57.0 ? 1 : 0;
   // unloading: charcoal out to the patio
   const UN = [75.0, 77.8];
   if (t >= UN[0]) {
@@ -711,7 +721,7 @@ function renderAt(t) {
     fill = 1 - ease(prog(u, .28, .4)) * .5;
   }
   loader.T.position.copy(lp.p); loader.T.rotation.y = lp.yaw;
-  loader.T.visible = t > 49.4 && t < 78.2;
+  loader.T.visible = t > 74.9 && t < 78.2;
   loader.bundle.visible = lp.carry;
   hero.logs.count = Math.round(hero.logs.userData.n * clamp(fill));
   const sealK = ease(prog(t, 57.0, 57.8)) * (1 - ease(prog(t, 74.6, 75.1)));
@@ -747,13 +757,18 @@ function renderAt(t) {
 
   // scene 7: telehandler + truck
   const tt = prog(t, 86, 90.2);
-  const teleStart = V(PK.x + .6, 0, PK.z - .6), teleEnd = V(PK.x - 2.9, 0, PK.z + 9);
-  tele.T.position.copy(teleStart).lerp(teleEnd, ease(tt));
-  tele.T.rotation.y = lerp(Math.PI, 2 * Math.PI, ease(prog(tt, .1, .8)));
-  tele.boom.rotation.z = lerp(.05, .32, ease(prog(tt, .5, 1)));
+  // turn first, away from the truck, then drive up to the container's rear door (it used to swing the boom into the container wall)
+  const teleStart = V(PK.x + .6, 0, PK.z - .6), teleMid = V(PK.x - 4.4, 0, PK.z + 2.6), teleEnd = V(PK.x - 4.4, 0, PK.z + 9);
+  const ta = ease(prog(tt, 0, .5)), tb = ease(prog(tt, .5, 1));
+  tele.T.position.copy(teleStart).lerp(teleMid, ta).lerp(teleEnd, tb);
+  tele.T.rotation.y = lerp(Math.PI, 2 * Math.PI, ease(prog(tt, .05, .5)));
+  tele.boom.rotation.z = lerp(.05, .14, ease(prog(tt, .55, 1))); // bag at door height
   if (t < 85) { tele.T.position.copy(teleStart); tele.T.rotation.y = Math.PI; tele.boom.rotation.z = .05; }
-  carried.visible = t > 86 && t < 90.4;
-  if (carried.visible) { tele.forks.updateMatrixWorld(true); carried.position.copy(V(.75, -.82, 0).applyMatrix4(tele.forks.matrixWorld)); carried.quaternion.copy(tele.T.quaternion); }
+  carried.visible = t > 86 && t < 90.75;
+  if (carried.visible) {
+    tele.T.updateMatrixWorld(true); carried.position.copy(V(.75, -.82, 0).applyMatrix4(tele.forks.matrixWorld)); carried.quaternion.copy(tele.T.quaternion);
+    carried.position.x += 1.6 * ease(prog(t, 90.2, 90.75)); // pushed in through the open door
+  }
   bigbags[5].visible = t < 86;
   const drive = ease(prog(t, 90.8, 96.4));
   truck.position.set(PK.x + 7 + drive * 42, 0, PK.z + 9);

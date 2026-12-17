@@ -6,8 +6,12 @@ interface Props {
   about: Home['about'];
   /** Label and title are shared with the company page. */
   intro: Company['intro'];
+  /** 1 on the company page, where this block is the page title. */
+  level?: 1 | 2;
+  class?: string;
 }
-const { about, intro } = Astro.props;
+const { about, intro, level = 2, class: cls } = Astro.props;
+const Heading = level === 1 ? 'h1' : 'h2';
 
 // Line icons drawn for this block (owners 2026-12-16), no icon pack. Order follows the JSON (same in every locale).
 const P = {
@@ -24,12 +28,12 @@ const itemIcons = [P.factory, P.leaf, P.pin];
 const svg = (d: string) =>
   `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 ---
-<section id="about" class="home-about">
+<section id="about" class:list={['home-about', cls]}>
   <div class="wrap">
     <div class="ha-top">
       <div class="ha-text">
         <p class="label ha-label">{intro.label}</p>
-        <h2 class="h-l">{intro.title}</h2>
+        <Heading class="h-l">{intro.title}</Heading>
         <p class="lede muted">{about.lede}</p>
         <ul class="ha-points">
           {about.points.map((p, i) => <li><span class="ha-ico" set:html={svg(pointIcons[i])} /><span>{p}</span></li>)}

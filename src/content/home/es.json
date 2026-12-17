@@ -160,11 +160,11 @@
           },
           {
             "k": "Humedad",
-            "v": "< 5 %"
+            "v": "< 6 %"
           },
           {
             "k": "Finos (< 10 mm)",
-            "v": "< 4 %"
+            "v": "< 8 %"
           },
           {
             "k": "Tamaño predominante",
@@ -216,7 +216,7 @@
         "spec": [
           {
             "k": "pH",
-            "v": "2,5–⁠3,2"
+            "v": "2,85"
           },
           {
             "k": "Acidez total",
@@ -401,6 +401,8 @@
     "label": "Modelo operativo",
     "title": "De la biomasa al producto final, en cinco pasos.",
     "lede": "Cinco etapas que convierten materia prima seleccionada en productos con identidad, trazabilidad y propósito.",
+    "cardImg": "10-horno-circular/hornos-ladrillo",
+    "cardAlt": "Render de hornos circulares de ladrillo con chimenea, en hilera",
     "steps": [
       {
         "img": "05-modelo-operativo/1-recoleccion-clasificacion-biomasa",
@@ -415,8 +417,8 @@
         "text": "Los troncos se cortan y preparan en el sitio para cargar los hornos."
       },
       {
-        "img": "10-horno-circular/horno-circular",
-        "alt": "Render de un horno circular con chimenea, tubería de gases y tanque de ácido piroleñoso",
+        "img": "10-horno-circular/planta-hornos",
+        "alt": "Render de la Planta 1 con hornos circulares en hilera",
         "title": "Carbonización industrial",
         "text": "Pirólisis controlada en hornos circulares automatizados.",
         "note": "Planificado / Render"
@@ -436,9 +438,9 @@
     ]
   },
   "compare": {
-    "img": "06-retorta-vs-horno/horno-de-barro",
-    "alt": "Horno tradicional de barro en funcionamiento",
-    "caption": "El estándar regional: un horno artesanal, sellado con barro y controlado a ojo.",
+    "img": "10-horno-circular/planta-hornos",
+    "alt": "Render de la Planta 1 con hornos circulares en hilera",
+    "caption": "Planta 1 / En desarrollo / Render",
     "label": "Horno circular automatizado vs. horno tradicional",
     "title": "Del horno tradicional a la carbonización industrial",
     "rowHead": "Criterio",

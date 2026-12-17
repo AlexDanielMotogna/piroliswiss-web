@@ -185,6 +185,9 @@ const home = defineCollection({
           title: text,
           lede: text,
           steps: z.array(z.object({ img: imgKey, alt: text, title: text, text: text, note: z.string().optional() }).strict()).length(5),
+          /** Home teaser card for the process page. */
+          cardImg: imgKey,
+          cardAlt: text,
         })
         .strict(),
       compare: z

@@ -1,7 +1,7 @@
 ---
 import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import AboutSection from './AboutSection.astro';
+import HomeAbout from './HomeAbout.astro';
 import TeamSection from './TeamSection.astro';
 import CtaBand from './CtaBand.astro';
 import SectionHead from './SectionHead.astro';
@@ -25,7 +25,7 @@ const c = entry.data;
 const ui = uiEntry.data;
 ---
 <Base locale={locale} page="company" title={c.meta.title} description={c.meta.description} crumb={ui.nav.find((n) => n.href === 'company')?.label}>
-  <AboutSection intro={c.intro} level={1} class="page-intro" />
+  <HomeAbout about={t.about} intro={c.intro} level={1} class="page-intro" />
 
   <section id="model" class="flush">
     <div class="wrap">

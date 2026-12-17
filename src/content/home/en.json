@@ -216,7 +216,7 @@
         "spec": [
           {
             "k": "pH",
-            "v": "2.5–⁠3.2"
+            "v": "2.85"
           },
           {
             "k": "Total acidity",
@@ -401,6 +401,8 @@
     "label": "Operating model",
     "title": "From biomass to final product, in five steps.",
     "lede": "Five stages that turn selected raw material into products with identity, traceability and purpose.",
+    "cardImg": "10-horno-circular/hornos-ladrillo",
+    "cardAlt": "Rendering of circular brick kilns with chimneys, in a row",
     "steps": [
       {
         "img": "05-modelo-operativo/1-recoleccion-clasificacion-biomasa",
@@ -415,8 +417,8 @@
         "text": "Logs are cut and prepared on site for loading into the kilns."
       },
       {
-        "img": "10-horno-circular/horno-circular",
-        "alt": "Rendering of a circular kiln with chimney, gas pipe and pyroligneous acid tank",
+        "img": "10-horno-circular/planta-hornos",
+        "alt": "Rendering of Plant 1 with a row of circular kilns",
         "title": "Industrial carbonisation",
         "text": "Controlled pyrolysis in automated circular kilns.",
         "note": "Planned / Rendering"
@@ -436,9 +438,9 @@
     ]
   },
   "compare": {
-    "img": "06-retorta-vs-horno/horno-de-barro",
-    "alt": "Traditional mud kiln in operation",
-    "caption": "The regional standard: a handmade kiln, sealed with mud and read by eye.",
+    "img": "10-horno-circular/planta-hornos",
+    "alt": "Rendering of Plant 1 with a row of circular kilns",
+    "caption": "Plant 1 / In development / Rendering",
     "label": "Automated circular kiln vs. traditional kiln",
     "title": "From traditional kilns to industrial carbonization",
     "rowHead": "Criterion",
