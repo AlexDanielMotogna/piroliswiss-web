@@ -81,6 +81,19 @@ const ld = jsonLd({
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- photos that arrive (W15): a photo that finishes loading comes in from blur(4px) and transparent to sharp, instead
+         of popping in line by line. Listens in <head>, in the capture phase (load does not bubble), so no image is
+         missed. Not the hero (it has its own settle and is the page's largest paint); with reduced motion, only the
+         fade. -->
+    <script is:inline>
+      document.addEventListener('load', (e) => {
+        const im = e.target;
+        if (!(im instanceof HTMLImageElement) || !im.closest('picture') || im.closest('.hero')) return;
+        const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        im.animate(calm ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, filter: 'blur(4px)' }, { opacity: 1, filter: 'blur(0)' }],
+          { duration: 200, easing: 'cubic-bezier(.23, 1, .32, 1)' });
+      }, true);
+    </script>
     <!-- page to page (PLAN_MOVIMIENTO W13): the photo of the product chosen on the home page carries over into that
          product on the products page. Only the clicked one gets the shared name, so the others do not fly in from off
          screen. Inline in <head>: pagereveal fires before the first frame of the new page. -->
