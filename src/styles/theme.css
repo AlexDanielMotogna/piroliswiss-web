@@ -227,6 +227,9 @@ footer { border-top: 0; box-shadow: inset 0 1px 0 var(--separator); background: 
    Cross-document view transitions: Chrome, Edge and Safari 18.2+; other browsers load the page as before. */
 @view-transition { navigation: auto; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--t-page); animation-timing-function: var(--ease-out); }
+/* phone and tablet, while the menu button shows (owners, 2026-12-21: "el navbar en mobile no puede ser
+   transparente, porque el menú no es visible"): the top bar is solid, so the open menu reads cleanly under it */
+@media (max-width: 1240px) { .top { background: var(--paper); backdrop-filter: none; } }
 /* the top bar stays put while the page under it changes (W12) */
 .top { view-transition-name: top-bar; }
 ::view-transition-group(top-bar) { animation-duration: var(--t-page); }
