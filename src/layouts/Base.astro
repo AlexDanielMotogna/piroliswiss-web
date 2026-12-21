@@ -81,6 +81,28 @@ const ld = jsonLd({
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- page to page (PLAN_MOVIMIENTO W13): the photo of the product chosen on the home page carries over into that
+         product on the products page. Only the clicked one gets the shared name, so the others do not fly in from off
+         screen. Inline in <head>: pagereveal fires before the first frame of the new page. -->
+    <script is:inline>
+      addEventListener('pageswap', (e) => {
+        const to = e.viewTransition && e.activation && e.activation.entry && new URL(e.activation.entry.url);
+        if (!to || !to.hash) return;
+        const card = [...document.querySelectorAll('.home-prod-grid a')].find((a) => a.pathname === to.pathname && a.hash === to.hash);
+        const pic = card && card.querySelector('.home-prod-img');
+        if (pic) pic.style.viewTransitionName = 'prod-photo';
+      });
+      addEventListener('pagereveal', (e) => {
+        if (!e.viewTransition || !location.hash) return;
+        const from = navigation.activation && navigation.activation.from && new URL(navigation.activation.from.url);
+        if (!from || from.pathname === location.pathname) return;
+        const fig = document.getElementById(location.hash.slice(1));
+        const pic = fig && fig.matches('.prod') && fig.querySelector('figure');
+        if (!pic) return;
+        pic.style.viewTransitionName = 'prod-photo';
+        e.viewTransition.finished.finally(() => { pic.style.viewTransitionName = ''; });
+      });
+    </script>
   </head>
   <body>
     <Header ui={ui} locale={locale} page={page} markCurrent={!noindex} />
