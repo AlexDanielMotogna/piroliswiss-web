@@ -336,8 +336,9 @@ section.flush{padding-top:0}
 /* short screens: the headline also scales with height so the pinned stage fits */
 .ps-pinned .ps-head .h-l{font-size:min(clamp(32px,4.2vw,64px),6.4svh)}
 .ps-pinned .ps-scenes{display:grid}
-.ps-pinned .ps-scene{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .5s var(--ease-out),visibility .5s}
-.ps-pinned .ps-scene.is-active{opacity:1;visibility:visible}
+/* the two photos cross with a slight blur in between, so they never look double-exposed (W11) */
+.ps-pinned .ps-scene{grid-area:1/1;opacity:0;visibility:hidden;filter:blur(2px);transition:opacity .5s var(--ease-out),visibility .5s,filter .5s var(--ease-out)}
+.ps-pinned .ps-scene.is-active{opacity:1;visibility:visible;filter:none}
 .ps-pinned .ps-fig{aspect-ratio:auto;height:min(52svh,560px)}
 .ps-pinned .ps-progress{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:8px}
 .ps-progress span{height:3px;background:var(--rule);overflow:hidden}
