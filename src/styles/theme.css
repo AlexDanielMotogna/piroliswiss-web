@@ -222,6 +222,25 @@ footer { border-top: 0; box-shadow: inset 0 1px 0 var(--separator); background: 
 .consent { left: 16px; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); border: 1px solid rgb(var(--rule-rgb) / .7); border-radius: 18px;
   box-shadow: var(--shadow-3); background: var(--chrome); backdrop-filter: saturate(1.8) blur(20px); max-width: 980px; margin-inline: auto; }
 .consent .btn { padding: 11px 20px; }
+
+/* ---------- dropdowns and the cookie notice come and go with motion (PLAN_MOVIMIENTO W8, W9, 2026-12-21) ---------- */
+/* <details> keeps its content shown while it closes (Chrome and Edge 131+); elsewhere it closes at once, as before */
+.lang::details-content, .menu::details-content { transition: content-visibility var(--t-ui) allow-discrete; }
+/* language: grows from its button, top right */
+.lang-panel { transform-origin: top right; opacity: 0; scale: .97;
+  transition: opacity var(--t-ui) var(--ease-out), scale var(--t-ui) var(--ease-out); }
+.lang[open] .lang-panel { opacity: 1; scale: 1; }
+@starting-style { .lang[open] .lang-panel { opacity: 0; scale: .97; } }
+/* phone menu: drops a few pixels under the header, the page behind dims (solid panel, no blur: owners' rule) */
+.menu-panel { opacity: 0; translate: 0 -8px; clip-path: inset(0 -100vmax -100vmax -100vmax);
+  transition: opacity var(--t-ui) var(--ease-out), translate var(--t-ui) var(--ease-out), box-shadow var(--t-ui) var(--ease-out); }
+.menu[open] .menu-panel { opacity: 1; translate: 0 0;
+  box-shadow: inset 0 -1px 0 var(--separator), 0 18px 40px rgb(16 24 20 / .1), 0 0 0 100vmax rgb(16 24 20 / .18); }
+@starting-style { .menu[open] .menu-panel { opacity: 0; translate: 0 -8px; } }
+/* cookie notice: rises from the bottom edge and goes back down when answered */
+.consent { transition: translate var(--t-panel) var(--ease-drawer), opacity var(--t-panel) var(--ease-out), display var(--t-panel) allow-discrete; }
+.consent[hidden] { translate: 0 calc(100% + 32px); opacity: 0; transition-duration: .22s; }
+@starting-style { .consent:not([hidden]) { translate: 0 calc(100% + 32px); opacity: 0; } }
 .skip { border-radius: 999px; }
 
 /* ---------- motion and accessibility preferences ---------- */
