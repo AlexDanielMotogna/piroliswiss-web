@@ -108,10 +108,9 @@ const total = String(scenes.length).padStart(2, '0');
         root.classList.toggle('is-b', ease(clamp(P - active)) >= 0.5);
       } else if (mode === 'flow') {
         const vh = window.innerHeight;
-        scenes.forEach((s) => {
-          const r = s.querySelector('.ps-fig')!.getBoundingClientRect();
-          s.style.setProperty('--p', String(clamp((vh * 0.8 - r.top) / (vh * 0.5))));
-        });
+        // read every position first, then write: a write between two reads makes the browser lay out again
+        const tops = scenes.map((s) => s.querySelector('.ps-fig')!.getBoundingClientRect().top);
+        scenes.forEach((s, i) => s.style.setProperty('--p', String(clamp((vh * 0.8 - tops[i]!) / (vh * 0.5)))));
       }
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };

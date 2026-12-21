@@ -53,10 +53,11 @@ const { control: c, level = 2 } = Astro.props;
       current = i;
       dots.forEach((d, j) => d.setAttribute('aria-current', String(j === i)));
     };
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const go = (i: number) => {
       const n = (i + count) % count;
       mark(n);
-      track.scrollTo({ left: n * track.clientWidth, behavior: 'smooth' });
+      track.scrollTo({ left: n * track.clientWidth, behavior: reduced ? 'auto' : 'smooth' });
     };
     dots.forEach((d) => d.addEventListener('click', () => { go(Number(d.dataset.go)); restart(); }));
 
@@ -66,7 +67,6 @@ const { control: c, level = 2 } = Astro.props;
       t = window.setTimeout(() => mark(Math.round(track.scrollLeft / track.clientWidth)), 120);
     }, { passive: true });
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let timer: number | undefined;
     let paused = false;
     const stop = () => { clearInterval(timer); timer = undefined; };

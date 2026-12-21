@@ -145,7 +145,7 @@ const data = JSON.stringify({ phases, ui, start: START });
         {s.t.map((v, k) => (
           <div class="rt-read">
             <b>T{k + 1}</b>
-            <span class="rt-read-track"><span data-k={`bar${k + 1}`} class="rt-anim" style={`width:${Math.round((v / 600) * 100)}%;background:${s.color}`}></span></span>
+            <span class="rt-read-track"><span data-k={`bar${k + 1}`} class="rt-read-bar" style={`transform:scaleX(${(v / 600).toFixed(3)});background:${s.color}`}></span></span>
             <span data-k={`read${k + 1}`}>{v} °C</span>
           </div>
         ))}
@@ -207,7 +207,7 @@ const data = JSON.stringify({ phases, ui, start: START });
         $(`t${k + 1}`).textContent = `${v} °C`;
         $(`read${k + 1}`).textContent = `${v} °C`;
         const bar = $(`bar${k + 1}`) as unknown as HTMLElement;
-        bar.style.width = `${Math.round((v / 600) * 100)}%`;
+        bar.style.transform = `scaleX(${(v / 600).toFixed(3)})`;
         bar.style.background = p.color;
       });
       const avg = Math.round((p.t[0]! + p.t[1]! + p.t[2]!) / 3);

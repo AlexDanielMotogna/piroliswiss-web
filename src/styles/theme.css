@@ -5,6 +5,8 @@
    roomier forms and tables. Removing this file (and its import in Base.astro) brings the previous look back. */
 
 /* ---------- tokens ---------- */
+/* blur: write backdrop-filter alone; the build adds -webkit- for Safari. With both written it kept only -webkit- and
+   Chrome showed the header without its blur (2026-12-21) */
 :root {
   --red-rgb: 212 0 0; --ink-rgb: 21 24 26; --slate-rgb: 88 97 102; --rule-rgb: 213 217 213; --paper-rgb: 255 255 255;
   --leaf-rgb: 118 155 23; --forest-rgb: 74 101 13;
@@ -15,6 +17,9 @@
   --shadow-3: 0 16px 40px rgb(16 24 20 / .12), 0 4px 10px rgb(16 24 20 / .06);
   --ring: 0 0 0 3px rgb(var(--red-rgb) / .18);
   --ease: cubic-bezier(.2, .7, .3, 1);
+  /* motion tokens (piroliswiss-ops docs/DISENO_APP.md §4.2, owners 2026-12-21): every curve and time comes from here */
+  --ease-out: cubic-bezier(.23, 1, .32, 1); --ease-in-out: cubic-bezier(.77, 0, .175, 1); --ease-drawer: cubic-bezier(.32, .72, 0, 1);
+  --t-press: .16s; --t-fast: .15s; --t-ui: .2s; --t-panel: .32s; --t-page: .25s;
   --chrome: rgb(255 255 255 / .74); --separator: rgb(0 0 0 / .085);
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
@@ -48,7 +53,7 @@ html { -webkit-tap-highlight-color: transparent; }
 .foot h2 { font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); }
 
 /* ---------- header: translucent material with a hairline, like Apple ---------- */
-.top { background: var(--chrome); backdrop-filter: saturate(1.8) blur(20px); -webkit-backdrop-filter: saturate(1.8) blur(20px);
+.top { background: var(--chrome); backdrop-filter: saturate(1.8) blur(20px);
   border-bottom: 0; box-shadow: inset 0 -1px 0 var(--separator); transition: box-shadow .2s var(--ease); }
 .top.scrolled { box-shadow: inset 0 -1px 0 var(--separator), 0 8px 24px rgb(16 24 20 / .06); }
 /* nav (2026-11-29, owners: "the pill nav is too vibe-coded"; per the design skills): words rest bare, hover darkens
@@ -57,24 +62,27 @@ html { -webkit-tap-highlight-color: transparent; }
 .nav a { position: relative; padding: 8px 0; border-radius: 0; opacity: 1; color: rgb(var(--ink-rgb) / .68); text-decoration: none; transition: color .15s var(--ease); }
 .nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 1px; height: 1px; background: currentColor;
   transform: scaleX(0); transform-origin: right; transition: transform .22s var(--ease); }
-.nav a:hover { color: var(--ink); text-decoration: none; background: none; }
-.nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+@media (hover: hover) and (pointer: fine) {
+  .nav a:hover { color: var(--ink); text-decoration: none; background: none; }
+  .nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+  .lang summary:hover { border-color: rgb(var(--ink-rgb) / .3); background: rgb(var(--ink-rgb) / .04); }
+}
 .nav a[aria-current] { color: var(--ink); text-decoration: none; background: none; }
 .nav a[aria-current]::after { height: 2px; bottom: 0; background: var(--red); transform: scaleX(1); transition: none; }
 @media (max-width: 1180px) { .nav { gap: 20px; } }
 /* language and menu dropdowns: quiet outline trigger (no shadow), rounded card panel */
 .lang { font-family: var(--sans); font-size: 13px; letter-spacing: 0; }
-.lang summary, .menu summary { border-radius: 999px; border: 1px solid rgb(var(--ink-rgb) / .14); background: transparent; box-shadow: none; padding: 10px 14px; transition: background-color .15s, border-color .15s; }
+.lang summary, .menu summary { border-radius: 999px; border: 1px solid rgb(var(--ink-rgb) / .14); background: transparent; box-shadow: none; padding: 10px 14px; transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); }
 .menu summary { font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; }
 .menu[open] summary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.lang summary:hover, .lang[open] summary { border-color: rgb(var(--ink-rgb) / .3); background: rgb(var(--ink-rgb) / .04); }
+.lang[open] summary { border-color: rgb(var(--ink-rgb) / .3); background: rgb(var(--ink-rgb) / .04); }
 .lang-panel { border: 1px solid rgb(var(--rule-rgb)); border-radius: var(--r-card); box-shadow: var(--shadow-3); background: var(--card); padding: 6px; }
 .lang-panel a { border-radius: 9px; }
 .lang-panel .code { font-family: var(--sans); font-size: 12px; letter-spacing: 0; }
 .lang-panel [aria-current] { background: rgb(var(--ink-rgb) / .05); color: var(--ink); font-weight: 600; }
 .lang-panel [aria-current] .code { color: var(--red); }
 /* solid: a backdrop-filter inside the header's own blurred material renders as plain see-through glass in Chrome */
-.menu-panel { background: var(--paper); backdrop-filter: none; -webkit-backdrop-filter: none; border: 0; box-shadow: inset 0 -1px 0 var(--separator), 0 18px 40px rgb(16 24 20 / .1); }
+.menu-panel { background: var(--paper); backdrop-filter: none; border: 0; box-shadow: inset 0 -1px 0 var(--separator), 0 18px 40px rgb(16 24 20 / .1); }
 .menu-panel li a { border-bottom-color: var(--separator); }
 .menu-panel a[aria-current] { color: var(--ink); box-shadow: inset 2px 0 0 var(--red); padding-left: 12px; }
 
@@ -89,15 +97,16 @@ html { -webkit-tap-highlight-color: transparent; }
   box-shadow: none; text-shadow: none; font-weight: 600; letter-spacing: -.01em;
   transition: background-color .15s var(--ease), transform .12s var(--ease); }
 @media (hover: hover) and (pointer: fine) { .btn:hover { background: var(--btn-h); box-shadow: none; } }
-.btn:active { background: var(--btn-p); transform: scale(.97); transition-duration: .08s; }
+.btn:active { background: var(--btn-p); transform: scale(.97); transition-duration: 80ms; }
+.btn:not(:active) { transition: background-color var(--t-fast) var(--ease), transform var(--t-press) var(--ease-out); }
 .top .btn { padding: 10px 18px; font-size: 13px; }
 .btn.ghost, .btn.ghost:hover, .btn.ghost:active { background: transparent; border: 1px solid currentColor; padding: 13px 23px; }
-.btn.ghost:hover { background: rgb(var(--ink-rgb) / .05); }
-.hero .btn.ghost { background: rgb(255 255 255 / .12); border-color: rgb(255 255 255 / .5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-.hero .btn.ghost:hover { background: rgb(255 255 255 / .22); }
-.consent .btn.ghost:hover { background: var(--paper-2); }
+@media (hover:hover) and (pointer:fine){.btn.ghost:hover { background: rgb(var(--ink-rgb) / .05); }}
+.hero .btn.ghost { background: rgb(255 255 255 / .12); border-color: rgb(255 255 255 / .5); backdrop-filter: blur(8px); }
+@media (hover:hover) and (pointer:fine){.hero .btn.ghost:hover { background: rgb(255 255 255 / .22); }}
+@media (hover:hover) and (pointer:fine){.consent .btn.ghost:hover { background: var(--paper-2); }}
 .btn[disabled] { transform: none; }
-.link { border-bottom-width: 1.5px; transition: color .15s; }
+.link { border-bottom-width: 1.5px; transition: color var(--t-fast) var(--ease); }
 
 /* ---------- photos: card radius ---------- */
 .problem figure, .prod figure, .stg figure, .compare figure img, .strip figure, .phase figure, .person figure,
@@ -181,9 +190,9 @@ section.band + section, .specs + section { background: transparent; }
 /* ---------- request form (olive band): filled rounded fields with a ring ---------- */
 .f label { font-family: var(--sans); font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none; }
 .f input, .f select, .f textarea { background-color: rgb(255 255 255 / .08); border: 1px solid rgb(238 242 236 / .22); border-radius: var(--r-field);
-  padding: 12px 14px; transition: border-color .15s, box-shadow .15s, background-color .15s; }
+  padding: 12px 14px; transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease); }
 .f select { padding-right: 36px; background-position: calc(100% - 20px) 55%, calc(100% - 15px) 55%; }
-.f input:hover, .f select:hover, .f textarea:hover { border-color: rgb(238 242 236 / .4); }
+@media (hover:hover) and (pointer:fine){.f input:hover, .f select:hover, .f textarea:hover { border-color: rgb(238 242 236 / .4); }}
 .f input:focus, .f select:focus, .f textarea:focus { border-color: #fff; background-color: rgb(255 255 255 / .12); box-shadow: 0 0 0 3px rgb(255 255 255 / .16); }
 .req form { gap: 16px 18px; }
 /* Chrome / Edge 135+: the open list is a rounded card (Safari and Firefox keep their own) */
@@ -211,14 +220,14 @@ footer { border-top: 0; box-shadow: inset 0 1px 0 var(--separator); background: 
 .legal { border-top-color: var(--separator); }
 /* cookie notice: a floating rounded card instead of a bar */
 .consent { left: 16px; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); border: 1px solid rgb(var(--rule-rgb) / .7); border-radius: 18px;
-  box-shadow: var(--shadow-3); background: var(--chrome); backdrop-filter: saturate(1.8) blur(20px); -webkit-backdrop-filter: saturate(1.8) blur(20px); max-width: 980px; margin-inline: auto; }
+  box-shadow: var(--shadow-3); background: var(--chrome); backdrop-filter: saturate(1.8) blur(20px); max-width: 980px; margin-inline: auto; }
 .consent .btn { padding: 11px 20px; }
 .skip { border-radius: 999px; }
 
 /* ---------- motion and accessibility preferences ---------- */
 @media (prefers-reduced-motion: reduce) { .explore a, .home-prod-grid a, .person, .btn { transform: none !important; } }
 @media (prefers-reduced-transparency: reduce) {
-  .top, .menu-panel, .consent { background: var(--paper); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .top, .menu-panel, .consent { background: var(--paper); backdrop-filter: none; }
   .hero .btn.ghost { backdrop-filter: none; }
 }
 @media (prefers-contrast: more) {

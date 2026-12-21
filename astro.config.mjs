@@ -54,6 +54,9 @@ export default defineConfig({
   },
   // Allow Railway's generated domain in dev/preview.
   server: { host: true, allowedHosts: true },
+  // CSS for these browsers: the build then writes -webkit-backdrop-filter next to backdrop-filter, so the header's blur
+  // works in Safari 16-17 and in Chrome (2026-12-21; without a target it kept only one of the two).
+  vite: { build: { cssTarget: ['chrome107', 'edge107', 'firefox104', 'safari16'] } },
   i18n: {
     defaultLocale: 'es',
     locales: ['es', 'pt', 'en', 'zh'],
