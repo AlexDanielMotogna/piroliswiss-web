@@ -1,0 +1,44 @@
+---
+/**
+ * W17 (piroliswiss-ops docs/PLAN_MOVIMIENTO.md; owners approved it on the phone, 2026-12-21): each block below the first screen
+ * fades in and rises 8px once as it enters the screen; grids reveal their items 50ms apart. The first screen is never
+ * hidden; without JS or with reduced motion everything is visible from the start. Remove the <Reveal /> line in
+ * Base.astro to undo.
+ */
+---
+<style is:global>
+  /* html body: beats the cards' own transition (refine.css .home-prod-grid a) while revealing */
+  html body .rv { opacity: 0; translate: 0 8px;
+    transition: opacity .45s var(--ease-out, cubic-bezier(.23, 1, .32, 1)), translate .45s var(--ease-out, cubic-bezier(.23, 1, .32, 1));
+    transition-delay: var(--rv-d, 0ms); }
+  html body .rv.rv-in { opacity: 1; translate: none; }
+  @media (prefers-reduced-motion: reduce) { html body .rv { opacity: 1; translate: none; transition: none; } }
+</style>
+<script>
+  const ok = 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (ok) {
+    // blocks: the direct children of each section's .wrap; a grid of 2 to 8 items reveals its items one by one
+    const blocks: HTMLElement[] = [];
+    document.querySelectorAll<HTMLElement>('main section:not(.ps) .wrap > *').forEach((el) => {
+      const kids = [...el.children] as HTMLElement[];
+      const grid = getComputedStyle(el).display.includes('grid') && kids.length >= 2 && kids.length <= 8;
+      blocks.push(...(grid ? kids : [el]));
+    });
+    const fold = innerHeight;
+    const todo = blocks.filter((el) => el.getBoundingClientRect().top > fold * 0.92);   // the first screen stays as it is
+    todo.forEach((el) => el.classList.add('rv'));
+    const io = new IntersectionObserver((entries) => {
+      const shown = entries.filter((e) => e.isIntersecting).map((e) => e.target as HTMLElement)
+        .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top || a.getBoundingClientRect().left - b.getBoundingClientRect().left);
+      shown.forEach((el, i) => {
+        io.unobserve(el);
+        el.style.setProperty('--rv-d', `${Math.min(i, 5) * 50}ms`);
+        el.classList.add('rv-in');
+        // once it is in, hand the element back its own transitions (hover, press)
+        const done = (ev: TransitionEvent) => { if (ev.target !== el) return; el.removeEventListener('transitionend', done); el.classList.remove('rv', 'rv-in'); el.style.removeProperty('--rv-d'); };
+        el.addEventListener('transitionend', done);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    todo.forEach((el) => io.observe(el));
+  }
+</script>

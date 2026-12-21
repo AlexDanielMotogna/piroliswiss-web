@@ -3,6 +3,7 @@ import '../styles/tokens.css';
 import '../styles/site.css';
 import '../styles/theme.css';   // the app look (2026-11-29); remove to go back
 import '../styles/refine.css';  // refinement proposal (2026-11-29); remove to undo
+import Reveal from '../components/Reveal.astro';   // blocks fade in on scroll (W17, owners 2026-12-21); remove with <Reveal /> below to undo
 import { getEntry } from 'astro:content';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -95,5 +96,6 @@ const ld = jsonLd({
     </main>
     <Footer ui={ui} locale={locale} />
     <ConsentBanner ui={ui} locale={locale} />
+    <Reveal />
   </body>
 </html>
