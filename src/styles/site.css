@@ -499,6 +499,14 @@ section.flush{padding-top:0}
 .shots-dots button{width:28px;height:4px;padding:0;border:0;background:var(--rule);cursor:pointer}
 @media (hover:hover) and (pointer:fine){.shots-dots button:hover{background:var(--slate)}}
 .shots-dots button[aria-current="true"]{background:var(--red)}
+/* the current dot is the long one; the others shrink, and the change slides (W19) */
+.shots-dots button{transform:scaleX(.3);transition:transform var(--t-fast) var(--ease-out),background-color var(--t-fast) var(--ease-out)}
+.shots-dots button[aria-current="true"]{transform:none}
+/* sending the request (W18): the button stays pressed while it sends; a sent one gets a tick that draws itself */
+#spec-form .btn.is-sending{transform:scale(.97);background:var(--btn-p,var(--red));cursor:progress}
+.form-note .tick{display:inline-block;width:1.1em;height:1.1em;margin-right:.35em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:tick-draw .35s var(--ease-out) .1s backwards}
+@keyframes tick-draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){.form-note .tick{animation:none}}
 .control-points{list-style:none;margin:0;padding:0;display:grid;gap:28px}
 .control-points li{display:grid;gap:6px;padding-top:18px;border-top:1px solid var(--rule)}
 .control-points li:first-child{border-top:3px solid var(--red)}

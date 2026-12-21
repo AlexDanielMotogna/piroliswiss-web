@@ -54,9 +54,13 @@ const Heading = level === 1 ? 'h1' : 'h2';
   const form = document.getElementById('spec-form') as HTMLFormElement;
   const note = document.getElementById('form-note') as HTMLElement;
   const button = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+  const label = button.textContent;
+  // the result comes in with a short fade; a sent request gets a small tick that draws itself (W18, styles in site.css)
   const say = (key: 'error' | 'done' | 'sending' | 'failed', state: string) => {
     note.textContent = form.dataset[key] ?? '';
+    if (state === 'done') note.insertAdjacentHTML('afterbegin', '<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>');
     note.dataset.state = state;
+    note.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'cubic-bezier(.23, 1, .32, 1)' });
   };
 
   form.addEventListener('submit', async (e) => {
@@ -70,7 +74,10 @@ const Heading = level === 1 ? 'h1' : 'h2';
     const product = document.getElementById('f-product') as HTMLSelectElement;
     data.set('product', `${product.selectedOptions[0]?.text ?? ''} (${product.value})`);
 
+    // while it sends, the button says so and stays pressed
     button.disabled = true;
+    button.classList.add('is-sending');
+    button.textContent = form.dataset.sending ?? label;
     say('sending', 'sending');
     try {
       const res = await fetch(form.action, { method: 'POST', body: data, headers: { accept: 'application/json' } });
@@ -84,6 +91,8 @@ const Heading = level === 1 ? 'h1' : 'h2';
       say('failed', 'error');
     } finally {
       button.disabled = false;
+      button.classList.remove('is-sending');
+      button.textContent = label;
     }
   });
 </script>
