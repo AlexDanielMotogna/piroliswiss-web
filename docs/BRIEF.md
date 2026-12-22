@@ -164,7 +164,7 @@ Logo: current file is a raster with gradients; needs a vector redraw (full lock-
 
 ## 9. Owners' answers (2026-09-26)
 
-- No lab report. Specs are typical values from previous production: charcoal FC 80–85 %, > 7,300 kcal/kg, moisture < 5 %, fines (< 10 mm) < 4 %, size > 50 mm; briquettes FC ≥ 80 %, > 7,300 kcal/kg, moisture < 5 %, ash < 4 %, > 30 mm; pyroligneous acid pH 2.5–3.2, acidity 4–7 %, density ≥ 1.005 g/mL, ≥ 6 months maturation, filtered and decanted.
+- No lab report. Specs are typical values from previous production (owners, 2026-12-22): charcoal FC 75–80 %, > 7,300 kcal/kg, moisture < 6 %, fines (< 10 mm) < 8 %, size > 50 mm; briquettes FC 75–80 %, > 7,300 kcal/kg, moisture < 5 %, ash < 4 %, > 30 mm; pyroligneous acid pH 2.85, density ≥ 1.005 g/mL, ≥ 6 months maturation, filtered and decanted (total acidity removed by the owners).
 - Capacity: +1,800 t/month per plant, 16 metal retorts, projected (Plant 1 not built yet). Plant 2: 2028, Plant 3: 2029, Plants 4–5 within five years.
 - Formats: bulk, big-bag 400 kg, 5/10/30 kg bags (BBQ). ≈ 22 t per 40' HC. No MOQ, Incoterms, ports or lead times on the site: private quotation only.
 - Legal name: Piroliswiss S.R.L. by Grupo Zwald S.R.L. NIT pending. Office: Calle Clara 2885, Santa Cruz de la Sierra. Domain: piroliswiss.com.

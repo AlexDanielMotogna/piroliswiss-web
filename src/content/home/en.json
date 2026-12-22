@@ -18,7 +18,7 @@
       "+90 automated circular kilns per plant",
       "Selected high-density hardwoods",
       "Controlled industrial carbonization",
-      "80–⁠85 % fixed carbon"
+      "75–⁠80 % fixed carbon"
     ]
   },
   "about": {
@@ -140,7 +140,7 @@
         "desc": "Our main product is a high-quality charcoal made from selected hardwoods: Curupaú (Anadenanthera colubrina) and Quebracho Colorado (Schinopsis brasiliensis), known for their high density, strength and excellent energy yield. Its performance reaches high temperatures with long, even combustion, providing greater thermal stability in industrial production processes.",
         "featLabel": "Key characteristics",
         "features": [
-          "High fixed carbon content: 80–⁠85 %",
+          "High fixed carbon content: 75–⁠80 %",
           "High calorific value",
           "Made from premium hardwoods",
           "Higher thermal yield",
@@ -152,7 +152,7 @@
         "spec": [
           {
             "k": "Fixed carbon",
-            "v": "80–⁠85 %"
+            "v": "75–⁠80 %"
           },
           {
             "k": "Calorific value",
@@ -219,10 +219,6 @@
             "v": "2.85"
           },
           {
-            "k": "Total acidity",
-            "v": "4–⁠7 %"
-          },
-          {
             "k": "Density",
             "v": "≥ 1.005 g/mL"
           },
@@ -270,7 +266,7 @@
         "spec": [
           {
             "k": "Fixed carbon",
-            "v": "≥ 80 %"
+            "v": "75–⁠80 %"
           },
           {
             "k": "Calorific value",

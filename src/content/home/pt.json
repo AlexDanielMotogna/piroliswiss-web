@@ -18,7 +18,7 @@
       "+90 fornos circulares automatizados por planta",
       "Madeiras duras selecionadas de alta densidade",
       "Carbonização industrial controlada",
-      "80–⁠85% de carbono fixo"
+      "75–⁠80% de carbono fixo"
     ]
   },
   "about": {
@@ -140,7 +140,7 @@
         "desc": "Nosso produto principal é um carvão vegetal de alta qualidade feito com madeiras duras selecionadas: Curupaú (Anadenanthera colubrina) e Quebracho Colorado (Schinopsis brasiliensis), conhecidas pela alta densidade, resistência e excelente rendimento energético. Seu desempenho permite alcançar temperaturas elevadas e uma combustão prolongada e uniforme, favorecendo maior estabilidade térmica durante os processos de produção industrial.",
         "featLabel": "Características principais",
         "features": [
-          "Alto teor de carbono fixo: 80–⁠85%",
+          "Alto teor de carbono fixo: 75–⁠80%",
           "Alto poder calorífico",
           "Feito com madeiras duras premium",
           "Maior rendimento térmico",
@@ -152,7 +152,7 @@
         "spec": [
           {
             "k": "Carbono fixo",
-            "v": "80–⁠85%"
+            "v": "75–⁠80%"
           },
           {
             "k": "Poder calorífico",
@@ -219,10 +219,6 @@
             "v": "2,85"
           },
           {
-            "k": "Acidez total",
-            "v": "4–⁠7%"
-          },
-          {
             "k": "Densidade",
             "v": "≥ 1,005 g/mL"
           },
@@ -270,7 +266,7 @@
         "spec": [
           {
             "k": "Carbono fixo",
-            "v": "≥ 80%"
+            "v": "75–⁠80%"
           },
           {
             "k": "Poder calorífico",
